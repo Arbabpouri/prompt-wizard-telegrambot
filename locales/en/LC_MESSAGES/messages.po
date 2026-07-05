@@ -1,0 +1,514 @@
+# English translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-02-20 15:44+0330\n"
+"PO-Revision-Date: 2026-02-20 15:48+0330\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: app/bot/handlers/admin/admin_management.py:34
+#, python-format
+msgid ""
+"📋 <b>Admin Users</b>\n"
+"\n"
+"Here is the list of admins:\n"
+"\n"
+"%(admin_ids)s\n"
+"--------------------------"
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:44
+msgid ""
+"➕ <b>Add a New Admin</b>\n"
+"\n"
+"Please enter the Telegram ID of the user 📝"
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:56
+#, python-format
+msgid ""
+"❌ <b>Remove Admins</b>\n"
+"\n"
+"Please select from the following IDs:\n"
+"\n"
+"%(admin_ids)s\n"
+"--------------------------"
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:105
+msgid "❌ You do not have permission to manage admins."
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:113
+#, python-format
+msgid "⚠️ User with ID <b>%(user_id)d</b> already exists."
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:123
+#, python-format
+msgid "✅ Admin added successfully! User ID: <b>%(user_id)d</b>"
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:127
+msgid "❌ Failed to add admin. Please try again."
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:142
+#, python-format
+msgid "✅ Admin removed successfully! User ID: <b>%(user_id)d</b>"
+msgstr ""
+
+#: app/bot/handlers/admin/admin_management.py:145
+msgid "❌ Failed to remove admin. Please try again."
+msgstr ""
+
+#: app/bot/handlers/admin/broadcast_message_panel.py:31
+msgid "✅ Please enter the Telegram ID of the user you want to send message 📨."
+msgstr ""
+
+#: app/bot/handlers/admin/broadcast_message_panel.py:155
+msgid "📬 Your message has been queued for sending ... ."
+msgstr ""
+
+#: app/bot/handlers/admin/channel_management.py:24
+msgid ""
+"⚠ Please first make the bot a channel admin, then forward a message from "
+"the channel to the bot."
+msgstr ""
+
+#: app/bot/handlers/admin/channel_management.py:65
+#, python-format
+msgid "✅ Channel <code>%(channel_name)s</code> Added Successfully."
+msgstr ""
+
+#: app/bot/handlers/admin/channel_management.py:71
+msgid ""
+"⚠️ Failed to add channel. Please make sure the bot is an admin in the "
+"channel and try again."
+msgstr ""
+
+#: app/bot/handlers/admin/channel_management.py:110
+#, python-format
+msgid "✅ Channel <code>%(channel_id)d</code> Deleted Successfully."
+msgstr ""
+
+#: app/bot/handlers/admin/channel_management.py:113
+#, python-format
+msgid "⚠️ Failed to delete channel <code>%(channel_id)d</code>."
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:28
+msgid ""
+"<b>👋 Welcome Admin!</b>\n"
+"\n"
+"This is your <i>Main Dashboard</i>.\n"
+"Manage your channels, users, and broadcast messages all from here. 🚀"
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:36
+msgid ""
+"<b>🛠 Admin Management Panel</b>\n"
+"\n"
+"Here you can add or remove admins, and control access permissions. 🔑"
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:43
+msgid ""
+"<b>👥 User Management Panel</b>\n"
+"\n"
+"View, manage, or block users. Keep your community safe and organized. ✅"
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:50
+msgid ""
+"<b>📢 Broadcast Panel</b>\n"
+"\n"
+"Send messages to all users or target groups. Reach your audience "
+"instantly! ✉️"
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:57
+msgid ""
+"<b>📺 Channel Management Panel</b>\n"
+"\n"
+"Manage channels, posts, and permissions. Keep your content organized. 📝"
+msgstr ""
+
+#: app/bot/handlers/admin/dashboard.py:64
+msgid ""
+"<b>⚙️ Settings Panel</b>\n"
+"\n"
+"Configure bot settings, preferences, and other options to customize your "
+"experience. 🛠"
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:23
+msgid "Default message"
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:30
+msgid "💲 Please send the new start bonus amount."
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:34
+msgid "💲 Please send the new referral bonus amount."
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:79
+msgid "❌ Please send a valid number."
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:87
+msgid "❌ The amount cannot be negative. Please send a valid number."
+msgstr ""
+
+#: app/bot/handlers/admin/settings_management.py:102
+msgid "✅ Bonus updated successfully."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:28
+msgid "🔍 Please enter the Telegram ID of the user you want to search for 📝."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:32
+msgid "⛔ Please enter the Telegram ID of the user you want to ban 📝."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:36
+msgid "✅ Please enter the Telegram ID of the user you want to unban 📝."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:40
+msgid "💰 Please enter the amount to increase the user's balance by 💵."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:44
+msgid "💸 Please enter the amount to decrease the user's balance by 💵."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:48
+msgid "🎁 Please enter the amount to give to all users 💰."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:52
+msgid "⚡ Please enter the amount to take from all users 💸."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:117
+#, python-format
+msgid ""
+"🔍 User Information:\n"
+"\n"
+"• User ID: <code>%(user_id)d</code>\n"
+"• Balance: <b>%(balance)d</b>\n"
+"• Admin: %(is_admin)s\n"
+"• Banned: %(is_banned)s"
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:135
+#, python-format
+msgid "⛔ User with ID <b>%(user_id)d</b> has been banned."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:138
+#, python-format
+msgid "❌ Failed to ban user with ID <b>%(user_id)d</b>."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:146
+#, python-format
+msgid "✅ User with ID <b>%(user_id)d</b> has been unbanned."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:149
+#, python-format
+msgid "❌ Failed to unban user with ID <b>%(user_id)d</b>."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:158
+#, python-format
+msgid ""
+"💰 Please enter the amount to increase balance for user ID "
+"<b>%(user_id)d</b>."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:167
+#, python-format
+msgid ""
+"💸 Please enter the amount to decrease balance for user ID "
+"<b>%(user_id)d</b>."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:230
+msgid "❌ Failed to update user balance. Please try again."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:241
+#, python-format
+msgid ""
+"✅ Balance %(action)s successfully.\n"
+"\n"
+"👤 User ID: <code>%(user_id)s</code>\n"
+"💰 Amount: %(amount)s\n"
+"📊 New Balance: %(balance)s"
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:256
+#: app/bot/handlers/admin/user_management.py:290
+#, python-format
+msgid ""
+"💳 Your balance has been %(action)s.\n"
+"\n"
+"💰 Amount: %(amount)s\n"
+"📊 Current Balance: %(balance)s"
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:282
+msgid "❌ Failed to update balance for all users. Please try again."
+msgstr ""
+
+#: app/bot/handlers/admin/user_management.py:312
+#, python-format
+msgid ""
+"✅ Balance for all users has been %(action)s with %(amount)s .\n"
+"\n"
+msgstr ""
+
+#: app/bot/handlers/channels/join_left_checker.py:58
+msgid "⚠ You have left the channel. Your access has been revoked."
+msgstr ""
+
+#: app/bot/handlers/client/dashboard.py:20 app/bot/handlers/others/back.py:22
+#: app/bot/handlers/others/back.py:84
+msgid "Hi, Welcome to this panel"
+msgstr ""
+
+#: app/bot/handlers/client/dashboard.py:28
+msgid ""
+"<b>👋 Welcome!</b>\n"
+"\n"
+"Glad to see you here! This is your <i>Main Dashboard</i> 🚀.\n"
+"From here, you can explore all the features, manage your settings, and "
+"start your journey with us. ✨\n"
+"\n"
+"Use the buttons below to navigate and get started!"
+msgstr ""
+
+#: app/bot/handlers/middleware/user_check.py:86
+msgid ""
+"⚠ To use the robot's services, you must first become a member of the "
+"following channels."
+msgstr ""
+
+#: app/bot/handlers/middleware/user_check.py:104
+msgid ""
+"🎉 <b>Great news!</b>\n"
+"🤝 Thanks for adding a new referral!"
+msgstr ""
+
+#: app/bot/handlers/others/back.py:30
+msgid ""
+"<b>🔙 Back to Admin Management</b>\n"
+"\n"
+"You are now back in the Admin Management panel. Manage your admins and "
+"permissions here."
+msgstr ""
+
+#: app/bot/handlers/others/back.py:37
+msgid ""
+"<b>📢 Back to Broadcast Panel</b>\n"
+"\n"
+"You are now back in the Broadcast Message panel. Send messages to your "
+"users here."
+msgstr ""
+
+#: app/bot/handlers/others/back.py:44
+msgid ""
+"<b>📺 Back to Channel Management</b>\n"
+"\n"
+"You are now back in the Channel Management panel. Manage your channels "
+"and posts here."
+msgstr ""
+
+#: app/bot/handlers/others/back.py:51
+msgid ""
+"<b>👥 Back to User Management</b>\n"
+"\n"
+"You are now back in the User Management panel. View and manage your users"
+" here."
+msgstr ""
+
+#: app/bot/handlers/others/back.py:92
+msgid ""
+"<b>🔙 Back to Main Menu</b>\n"
+"\n"
+"You are now back in the main menu."
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:13
+msgid "📊 Bot Statistics"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:14
+msgid "🛡 Admin Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:15
+msgid "👥 User Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:16
+msgid "📢 Channel Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:17
+msgid "✉️ Broadcast Message"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:18
+msgid "⚙️ Bot Settings"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:37
+msgid "👤 View Admins"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:38
+msgid "➕ Add Admin"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:39
+msgid "➖ Remove Admin"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:57
+msgid "🔎 Search User"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:58
+msgid "🚫 Ban User"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:59
+msgid "✅ Unban User"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:60
+msgid "💰 Increase Balance"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:61
+msgid "💸 Decrease Balance"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:62
+msgid "🎁 Give Balance to All"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:63
+msgid "⚡ Take Balance from All"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:89
+msgid "📤 Send to One User"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:90
+msgid "📤 Send to All Users"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:91
+msgid "🔁 Forward to One User"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:92
+msgid "🔁 Forward to All Users"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:136
+msgid "Delete Channel 🗑."
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:145
+msgid "➕ Add New Channel"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:155
+msgid "🔄 Change Referral Bonus"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:156
+msgid "🔄 Change Start Bonus"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:171
+msgid "🔙 Back to Settings Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:183
+msgid "🔙 Back to Admin Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:197
+msgid "🔙 Back to User Management"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:212
+msgid "🔙 Back to Broadcast Panel"
+msgstr ""
+
+#: app/bot/keyboards/admin_panel.py:227
+msgid "🔙 Back to Channel Management"
+msgstr ""
+
+#: app/bot/keyboards/user_panel.py:30
+msgid "🔃 Check Membership"
+msgstr ""
+
+#: app/constants/text_common.py:5
+msgid "⬅️ Back to Admin Panel"
+msgstr ""
+
+#: app/constants/text_common.py:8
+msgid "⚠️ An error occurred while processing your request. Please try again."
+msgstr ""
+
+#: app/constants/text_common.py:9
+msgid "❌ Invalid command entered. Please select a valid option from the panel."
+msgstr ""
+
+#: app/constants/text_common.py:10
+#, python-format
+msgid "⚠️ No user found with ID <b>%(user_id)d</b>."
+msgstr ""
+
+#: app/constants/text_common.py:11
+msgid "⚠️ Invalid user ID."
+msgstr ""
+
+#: app/constants/text_common.py:12
+msgid "increased"
+msgstr ""
+
+#: app/constants/text_common.py:13
+msgid "decreased"
+msgstr ""
+
+#: app/constants/text_common.py:14
+msgid ""
+"✉ Please send me the message you want to broadcast. You can also include "
+"media if you wish."
+msgstr ""
+

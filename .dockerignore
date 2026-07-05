@@ -1,0 +1,4 @@
+.venv
+# Telethon session file
+*.session
+*.session-journal

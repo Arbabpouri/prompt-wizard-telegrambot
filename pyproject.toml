@@ -1,0 +1,38 @@
+[project]
+name = "telethon-template"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "alembic>=1.18.3",
+    "arq>=0.25.0",
+    "asyncpg>=0.31.0",
+    "babel>=2.18.0",
+    "beanie>=2.0.1",
+    "nest-asyncio>=1.6.0",
+    "orjson>=3.11.6",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+    "redis>=7.1.0",
+    "ruff>=0.14.14",
+    "shortuuid>=1.0.13",
+    "sqlalchemy>=2.0.46",
+    "telethon>=1.42.0",
+]
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[project.scripts]
+bot = "app.bot.entrypoint:main"
+worker = "app.workers.entrypoint:main"
+i18n_compile = "scripts.i18n.i18n_compile:main"
+i18n_extract = "scripts.i18n.i18n_extract:main"
+i18n_update = "scripts.i18n.i18n_update:main"
+i18n_new_locale = "scripts.i18n.i18n_new_locale:main"
+alembic_revision = "scripts.alembic.alembic_revision:main"
+alembic_upgrade = "scripts.alembic.alembic_upgrade:main"
