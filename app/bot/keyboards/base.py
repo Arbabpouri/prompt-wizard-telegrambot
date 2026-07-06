@@ -91,7 +91,8 @@ class KeyboardCallbackBase(_KeyboardBase, abc.ABC):
                 v = int(v)
             elif v.lower() == 'none':
                 v = None
-        
+            payload[k] = v
+
         try:
             payload = cls.Kwargs.model_validate(payload) if payload else None
         except ValidationError:
