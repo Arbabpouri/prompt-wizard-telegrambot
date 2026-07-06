@@ -257,6 +257,21 @@ class PromptManagmentKeyboard(KeyboardTextBase):
         ]
 
 
+class BackToPromptManagmentKeyboard(KeyboardTextBase):
+    
+    class Texts:
+        BACK_TO_PROMPT_MANAGEMENT = _("🔙 Back to Prompt Management")
+
+    
+    @classmethod
+    def buttons(cls):
+        return [
+            [
+                cls.text(_(cls.Texts.BACK_TO_PROMPT_MANAGEMENT)),
+            ]
+        ]
+
+
 class RemovePrompt(KeyboardCallbackBase):
     prefix: str = "rm_prompt"
 
