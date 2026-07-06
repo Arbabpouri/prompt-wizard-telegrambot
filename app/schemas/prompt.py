@@ -3,17 +3,18 @@ from typing import List
 from app.schemas.base import DomainBase
 
 
-class PromptModelDomain(DomainBase):
-    uid: str | None = None
-    title: str
-    example_image_path: str
-    
-
 class PromptMetadataModelDomain(DomainBase):
     uid: str | None = None
     name: str
     prompt_text: str
     prompt_id: int
+
+
+class PromptModelDomain(DomainBase):
+    uid: str | None = None
+    title: str
+    example_image_path: str
+    prompts: List[PromptMetadataModelDomain] = []
 
 
 class PromptMetadataCacheDomain(BaseModel):
