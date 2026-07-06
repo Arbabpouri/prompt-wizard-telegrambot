@@ -9,6 +9,8 @@ from app.infrastructure.db.sql import BaseModelSql
 class PromptSqlModel(BaseModelSql):
     __tablename__ = "prompts"
     
+    uid: Mapped[str] = mapped_column(String(36), unique=True, nullable=False, default=shortuuid.uuid)
+    
     example_image_path: Mapped[str] = mapped_column(String(255), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     
