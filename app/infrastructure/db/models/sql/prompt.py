@@ -4,6 +4,10 @@ from typing import List
 from sqlalchemy import Text, String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 from app.infrastructure.db.sql import BaseModelSql
+from app.infrastructure.logging.logger import get_logger
+
+
+logger = get_logger(__name__)
 
 
 class PromptSqlModel(BaseModelSql):
@@ -18,6 +22,7 @@ class PromptSqlModel(BaseModelSql):
         "PromptMetadataSqlModel", 
         back_populates="prompt",
         cascade="all, delete-orphan",
+        lazy='selectin'
     )
     
     @validates("example_image_path")
@@ -35,5 +40,5 @@ class PromptMetadataSqlModel(BaseModelSql):
     name: Mapped[str] = mapped_column(String(64), nullable=False)
     prompt_text: Mapped[str] = mapped_column(Text, nullable=False)
     
-    prompt_id: Mapped[int] = mapped_column(ForeignKey("prompts.id"), nullable=False)
+    prompt_id: Mapped[int] = mapped_column(ForeignKey("prompts.id", ondelete="CASCADE"), nullable=False)
     prompt: Mapped["PromptSqlModel"] = relationship("PromptSqlModel", back_populates="prompts")
