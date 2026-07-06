@@ -26,3 +26,5 @@ class States(IntEnum):
     ADD_NEW_PROMPT_GET_TITLE = auto()
     ADD_NEW_PROMPT_GET_PROMPT_NAME = auto()
     ADD_NEW_PROMPT_GET_PROMPT_TEXT = auto()
+    SHOW_ALL_PROMPTS_GET_UID = auto()
+    SHOW_SINGLE_PROMPT_GET_UID = auto()
