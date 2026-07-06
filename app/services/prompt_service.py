@@ -18,7 +18,10 @@ class _PromptService(DbServiceBase):
         return await self._db_repo.get_all()
     
     async def get_prompt(self, prompt_id: int) -> PromptModelDomain | None:
-        return await self._db_repo.get_by_id(prompt_id=prompt_id)
+        return await self._db_repo.get_by_id(id=prompt_id)
+    
+    async def get_prompt_by_uid(self, prompt_uid: str) -> PromptModelDomain | None:
+        return await self._db_repo.get_by_uid(uid=prompt_uid)
     
     async def get_prompts_num(self) -> int:
         return await self._db_repo.get_records_count()
@@ -58,7 +61,11 @@ class _PromptService(DbServiceBase):
         return update_prompt_data
     
     async def delete_prompt(self, id: int) -> bool:
-        return await self._db_repo.delete(prompt_id=id)
+        
+        existing_prompt = await self.get_prompt(prompt_id=id)
+        if not existing_prompt:
+            return False
+        return await self._db_repo.delete(existing_prompt)
 
     async def add_new_prompt_cache(
         self, 
@@ -110,9 +117,12 @@ class _PromptMetadataService(DbServiceBase):
     async def get_prompt_metadata(self, uid: str) -> PromptMetadataModelDomain | None:
         return await self._db_repo.get_by_uid(uid=uid)
 
-    async def get_prompt_with_prompt_id(self, prompt_id: int) -> AsyncGenerator[PromptMetadataModelDomain] | None:
+    async def get_prompt_with_prompt_id(self, prompt_id: int) -> PromptMetadataModelDomain | None:
         return await self._db_repo.get_by_prompt_id(prompt_id=prompt_id)
 
+    async def get_prompt_with_uid(self, prompt_uid: str) -> PromptMetadataModelDomain | None:
+        return await self._db_repo.get_by_uid(uid=prompt_uid)
+    
     async def get_all_prompt_metadata(self) -> AsyncGenerator[PromptMetadataModelDomain | None]:
         return await self._db_repo.get_all()
     
@@ -158,7 +168,10 @@ class _PromptMetadataService(DbServiceBase):
         return update_prompt_metadata_data
     
     async def delete_prompt_metadata(self, uid: str) -> bool:
-        return await self._db_repo.delete(uid=uid)
+        existing_prompt = await self.get_prompt_with_uid(prompt_id=uid)
+        if not existing_prompt:
+            return False
+        return await self._db_repo.delete(existing_prompt)
 
 
 prompt_service = _PromptService()
