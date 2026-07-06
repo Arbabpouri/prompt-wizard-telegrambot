@@ -22,3 +22,7 @@ class States(IntEnum):
     FORWARD_TO_ALL_GET_MESSAGE = auto()
     CHANGE_START_BONUS = auto()
     CHANGE_REFERRAL_BONUS = auto()
+    ADD_NEW_PROMPT_GET_IMAGE = auto()
+    ADD_NEW_PROMPT_GET_TITLE = auto()
+    ADD_NEW_PROMPT_GET_PROMPT_NAME = auto()
+    ADD_NEW_PROMPT_GET_PROMPT_TEXT = auto()
