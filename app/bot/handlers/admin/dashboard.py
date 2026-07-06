@@ -68,6 +68,13 @@ async def admin_dashboard(event: Message) -> None:
                         "Configure bot settings, preferences, and other options to customize your experience. 🛠"
                     ),
                 },
+                _(admin_panel_keyboards.AdminPanelKeyboard.Texts.PROMPT_MANAGMENT): {
+                    "class": admin_panel_keyboards.PromptManagmentKeyboard,
+                    "text": _(
+                        "<b>💡 Prompt Management Panel</b>\n\n"
+                        "Manage prompts, templates, and user interactions. Enhance user engagement. ✨"
+                    ),
+                }
             }
 
             command = event.message.message
