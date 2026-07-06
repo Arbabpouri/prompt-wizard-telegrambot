@@ -69,7 +69,7 @@ async def get_settings_management(event: Message) -> None:
         try:
             
             message = None
-            BackToSettingsManagementKeyboard.buttons()
+            buttons = BackToSettingsManagementKeyboard.buttons()
             
             user_cache = await user_service.get_user_cache(telegram_user_id=event.sender_id)
             
