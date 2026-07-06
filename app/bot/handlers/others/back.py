@@ -10,7 +10,7 @@ from app.bot.keyboards.commands import Commands
 from app.bot.keyboards import admin_panel as admin_panel_keyboards
 from app.bot.keyboards.base import KeyboardCallbackBase, KeyboardTextBase
 from app.infrastructure.logging.logger import get_logger
-
+from app.services.prompt_service import prompt_service
 
 logger = get_logger(__file__)
 
@@ -53,6 +53,13 @@ async def admin_back_handlers(event: Message):
                         "You are now back in the User Management panel. View and manage your users here."
                     ),
                 },
+                _(admin_panel_keyboards.BackToPromptManagmentKeyboard.Texts.BACK_TO_PROMPT_MANAGEMENT): {
+                    "class": admin_panel_keyboards.PromptManagmentKeyboard,
+                    "text": _(
+                        "<b>🧠 Back to Prompt Management</b>\n\n"
+                        "You are now back in the Prompt Management panel. View and manage your users here."
+                    ),
+                },
                 _(ButtonsTexts.BACK_TO_ADMIN_PANEL): {
                     "class": admin_panel_keyboards.AdminPanelKeyboard,
                     "text": _(
@@ -64,6 +71,9 @@ async def admin_back_handlers(event: Message):
             
             command = event.message.message
             if panel_info := BACKS.get(command):
+                
+                if command == _(admin_panel_keyboards.BackToPromptManagmentKeyboard.Texts.BACK_TO_PROMPT_MANAGEMENT):
+                    await prompt_service.remove_prompt_cache(event.sender_id)
                 
                 panel_class: Optional[Type[KeyboardTextBase | KeyboardCallbackBase]] = panel_info.get("class")
                 message: Optional[str] = panel_info.get("text", message)
