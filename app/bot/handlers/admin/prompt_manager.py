@@ -520,7 +520,7 @@ async def delete_prompt(event: events.CallbackQuery.Event) -> None:
             
             if action == RemovePromptKeyboard.Actions.REMOVE:
                 # Get the prompt before deletion
-                prompt = await prompt_service.get_prompt(id=datas.pid)
+                prompt = await prompt_service.get_prompt(prompt_id=datas.pid)
                 
                 if prompt:
                     # Delete the associated image file
