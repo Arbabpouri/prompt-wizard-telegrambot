@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     # bot data
     default_referral_bonus: int = Field(5, alias="DEFAULT_REFERRAL_BONUS")
     default_start_bonus: int = Field(10, alias="DEFAULT_START_BONUS")
+    static_path: Path = Field(r'/statics/', alias='STATIC_PATH')
+    
+    images_path: Path = Field(f'{static_path}/images', exclude=True)
 
     @model_validator(mode="after")
     def check_database_config(self):
@@ -59,3 +62,5 @@ class Settings(BaseSettings):
 settings = Settings()
 
 os.makedirs(settings.session_path, exist_ok=True)
+os.makedirs(settings.static_path, exist_ok=True)
+os.makedirs(settings.images_path, exist_ok=True)
