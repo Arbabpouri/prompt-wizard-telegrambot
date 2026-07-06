@@ -2,7 +2,8 @@ from pathlib import Path
 from typing import Optional, AsyncGenerator
 from app.services.base import DbServiceBase
 from app.repositories.db.prompt_repo import PromptSqlRepo, PromptMetadataSqlRepo
-from app.schemas.prompt import PromptModelDomain, PromptMetadataModelDomain
+from app.schemas.prompt import PromptModelDomain, PromptMetadataModelDomain, PromptCacheDomain, PromptMetadataCacheDomain
+from app.repositories.fsm.prompt_cache_repo import PromptCacheRepo
 
 
 class _PromptService(DbServiceBase):
@@ -10,6 +11,7 @@ class _PromptService(DbServiceBase):
     def __init__(self, db_repo: PromptSqlRepo = PromptSqlRepo()):
         super().__init__(db_repo)
         self._db_repo: PromptSqlRepo
+        self._cache_repo = PromptCacheRepo()
     
     
     async def get_all_prompts(self) -> AsyncGenerator[PromptModelDomain | None]:
@@ -58,6 +60,45 @@ class _PromptService(DbServiceBase):
     async def delete_prompt(self, id: int) -> bool:
         return await self._db_repo.delete(prompt_id=id)
 
+    async def add_new_prompt_cache(
+        self, 
+        admin_id: int,
+        image_example_message_id: int | None = None,
+        prompt_title: str | None = None,
+    ) -> PromptCacheDomain | None:
+        
+        data = PromptCacheDomain(
+            admin_id=admin_id,
+            image_id=image_example_message_id,
+            title_id=prompt_title,
+        )
+        return await self._cache_repo.set(identifier=int(admin_id), obj=data)
+        
+    async def add_new_prompt_metadata_cache(self, admin_id: int, name_id: int | None = None, text_id: int | None = None) -> PromptCacheDomain | None:
+        
+        prompt = await self.get_prompt_cache(admin_id=int(admin_id))
+        
+        if not prompt:
+            return None
+        
+        if text_id:
+            for i in range(len(prompt.prompts) - 1, -1, -1):
+                if prompt.prompts[i].prompt_text_id is None:
+                    prompt.prompts[i].prompt_text_id = text_id
+                    break
+        elif name_id:
+            prompt.prompts.append(PromptMetadataCacheDomain(name_id=name_id))
+        else:
+            return None
+            
+        return await self._cache_repo.set(identifier=int(admin_id), obj=prompt)   
+        
+    async def get_prompt_cache(self, admin_id: int):
+        return await self._cache_repo.get(identifier=int(admin_id))
+    
+    async def remove_prompt_cache(self, admin_id: int) -> bool:
+        return await self._cache_repo.delete(identifier=int(admin_id))
+    
 
 class _PromptMetadataService(DbServiceBase):
     
