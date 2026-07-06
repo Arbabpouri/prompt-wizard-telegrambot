@@ -14,7 +14,7 @@ from app.bot.handlers.admin import (
     settings_management,
     bot_stats
 )
-
+from app.bot.handlers.admin import prompt_manager
 from app.bot.handlers.channels import join_left_checker
 from app.bot.keyboards.commands import Commands
 from app.core.states import States
@@ -54,6 +54,7 @@ def register_all_handlers() -> None:
                     admin_panel_keyboards.BackToBroadcastPanelKeyboard.Texts.BACK_TO_BROADCAST_PANEL,
                     admin_panel_keyboards.BackToChannelManagementKeyboard.Texts.BACK_TO_CHANNEL_MANAGEMENT,
                     admin_panel_keyboards.BackToUserManagementKeyboard.Texts.BACK_TO_USER_MANAGEMENT,
+                    admin_panel_keyboards.BackToPromptManagmentKeyboard.Texts.BACK_TO_PROMPT_MANAGEMENT,
                 ]
             )
         ),
@@ -309,6 +310,72 @@ def register_all_handlers() -> None:
                 in_states=[
                     States.CHANGE_START_BONUS.value,
                     States.CHANGE_REFERRAL_BONUS.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.add_new_prompt,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                buttons_texts=[
+                    admin_panel_keyboards.PromptManagmentKeyboard.Texts.ADD
+                ]
+            )
+        )
+    )
+    bot.add_event_handler(
+        callback=prompt_manager.add_new_prompt_get_image,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.ADD_NEW_PROMPT_GET_IMAGE.value,
+                ]
+            )
+        )
+    )
+    bot.add_event_handler(
+        callback=prompt_manager.add_new_prompt_get_title,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.ADD_NEW_PROMPT_GET_TITLE.value,
+                ]
+            )
+        )
+    )
+    bot.add_event_handler(
+        callback=prompt_manager.add_new_prompt_get_name,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.ADD_NEW_PROMPT_GET_PROMPT_NAME.value,
+                ]
+            )
+        )
+    )
+    bot.add_event_handler(
+        callback=prompt_manager.add_new_prompt_get_text,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.ADD_NEW_PROMPT_GET_PROMPT_TEXT.value,
                 ]
             )
         )
