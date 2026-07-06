@@ -107,6 +107,7 @@ def register_all_handlers() -> None:
                     admin_panel_keyboards.AdminPanelKeyboard.Texts.BROADCAST_MESSAGE_PANEL,
                     admin_panel_keyboards.AdminPanelKeyboard.Texts.CHANNEL_MANAGEMENT,
                     admin_panel_keyboards.AdminPanelKeyboard.Texts.SETTINGS_MANAGEMENT,
+                    admin_panel_keyboards.AdminPanelKeyboard.Texts.PROMPT_MANAGMENT,
                 ]
             )
         )
