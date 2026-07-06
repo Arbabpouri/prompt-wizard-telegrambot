@@ -16,6 +16,7 @@ class AdminPanelKeyboard(KeyboardTextBase):
         CHANNEL_MANAGEMENT = _("📢 Channel Management")
         BROADCAST_MESSAGE_PANEL = _("✉️ Broadcast Message")
         SETTINGS_MANAGEMENT = _("⚙️ Bot Settings")
+        PROMPT_MANAGMENT = _("🧠 Prompt Managment")
 
     @classmethod
     def buttons(cls) -> List[List[Button]]:
@@ -27,7 +28,7 @@ class AdminPanelKeyboard(KeyboardTextBase):
             ],
             [cls.text(_(cls.Texts.CHANNEL_MANAGEMENT))],
             [cls.text(_(cls.Texts.BROADCAST_MESSAGE_PANEL))],
-            [cls.text(_(cls.Texts.SETTINGS_MANAGEMENT))],
+            [cls.text(_(cls.Texts.SETTINGS_MANAGEMENT)), cls.text(_(cls.Texts.PROMPT_MANAGMENT))],
         ]
 
 
@@ -234,3 +235,62 @@ class BackToChannelManagementKeyboard(KeyboardTextBase):
                 cls.text(_(cls.Texts.BACK_TO_CHANNEL_MANAGEMENT)),
             ]
         ]
+
+
+class PromptManagmentKeyboard(KeyboardTextBase):
+    
+    class Texts:
+        ADD = _("➕ Add New Prompt")
+        SHOW_ALL = _("📜 Show All Prompts (sub prompts)")
+        SHOW_SINGLE = _("📖 Show Single Prompt")
+        BACK_TO_ADMIN_PANEL = ButtonsTexts.BACK_TO_ADMIN_PANEL
+    
+    @classmethod
+    def buttons(cls) -> List[List[Button]]:
+        return [
+            [cls.text(_(cls.Texts.ADD))],
+            [
+                cls.text(_(cls.Texts.SHOW_ALL)),
+                cls.text(_(cls.Texts.SHOW_SINGLE))
+            ],
+            [cls.text(_(cls.Texts.BACK_TO_ADMIN_PANEL))],
+        ]
+
+
+class RemovePrompt(KeyboardCallbackBase):
+    prefix: str = "rm_prompt"
+
+    class Actions:
+        REMOVE = "rm"
+    
+    class Kwargs(BaseModel):
+        pid: str
+        
+    
+    @classmethod
+    def button(cls, prompt_id: str):
+        return cls.inline(
+            text=_("🗑 Remove Prompt (remove all sub prompts)"),
+            action=cls.Action.REMOVE,
+            kwargs=cls.Kwargs(pid=prompt_id),
+        )
+
+
+class RemovePromptMetadata(KeyboardCallbackBase):
+    
+    prefix: str = "rm_prompt_md"
+    
+    class Actions:
+        REMOVE = "rm"
+    
+    class Kwargs(BaseModel):
+        pid: str
+        
+    
+    @classmethod
+    def button(cls, prompt_id: str):
+        return cls.inline(
+            text=_("🗑 Remove Prompt"),
+            action=cls.Action.REMOVE,
+            kwargs=cls.Kwargs(pid=prompt_id),
+        )
