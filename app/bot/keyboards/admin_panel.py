@@ -272,7 +272,7 @@ class BackToPromptManagmentKeyboard(KeyboardTextBase):
         ]
 
 
-class BackToPromptManagmentOrSubmit(KeyboardTextBase):
+class BackToPromptManagmentOrSubmitKeyboard(KeyboardTextBase):
     
     class Texts:
         SUBMIT = _("✅ Submit")
@@ -287,40 +287,20 @@ class BackToPromptManagmentOrSubmit(KeyboardTextBase):
         ]
         
 
-class RemovePrompt(KeyboardCallbackBase):
+class RemovePromptKeyboard(KeyboardCallbackBase):
     prefix: str = "rm_prompt"
 
     class Actions:
-        REMOVE = "rm"
+        REMOVE = "remove"
     
     class Kwargs(BaseModel):
-        pid: str
+        pid: int | str
         
     
     @classmethod
-    def button(cls, prompt_id: str):
+    def buttons(cls, prompt_id: int | str):
         return cls.inline(
             text=_("🗑 Remove Prompt (remove all sub prompts)"),
-            action=cls.Action.REMOVE,
-            kwargs=cls.Kwargs(pid=prompt_id),
-        )
-
-
-class RemovePromptMetadata(KeyboardCallbackBase):
-    
-    prefix: str = "rm_prompt_md"
-    
-    class Actions:
-        REMOVE = "rm"
-    
-    class Kwargs(BaseModel):
-        pid: str
-        
-    
-    @classmethod
-    def button(cls, prompt_id: str):
-        return cls.inline(
-            text=_("🗑 Remove Prompt"),
-            action=cls.Action.REMOVE,
+            action=cls.Actions.REMOVE,
             kwargs=cls.Kwargs(pid=prompt_id),
         )
