@@ -322,9 +322,7 @@ def register_all_handlers() -> None:
             func=lambda e: set_filter(
                 e,
                 is_admin=True,
-                buttons_texts=[
-                    admin_panel_keyboards.PromptManagmentKeyboard.Texts.ADD
-                ]
+                buttons_texts=admin_panel_keyboards.PromptManagmentKeyboard.Texts.ADD
             )
         )
     )
@@ -377,6 +375,70 @@ def register_all_handlers() -> None:
                 in_states=[
                     States.ADD_NEW_PROMPT_GET_PROMPT_TEXT.value,
                 ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.show_all_prompts,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                buttons_texts=admin_panel_keyboards.PromptManagmentKeyboard.Texts.SHOW_ALL,
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.show_all_prompts_get_uid,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.SHOW_ALL_PROMPTS_GET_UID.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.show_single_prompt,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                buttons_texts=admin_panel_keyboards.PromptManagmentKeyboard.Texts.SHOW_SINGLE,
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.show_single_prompt_get_uid,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.SHOW_SINGLE_PROMPT_GET_UID.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.delete_prompt,
+        event=events.CallbackQuery(
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                data_parsers=admin_panel_keyboards.RemovePromptKeyboard.parse_data,
+                actions=admin_panel_keyboards.RemovePromptKeyboard.Actions.REMOVE
             )
         )
     )
