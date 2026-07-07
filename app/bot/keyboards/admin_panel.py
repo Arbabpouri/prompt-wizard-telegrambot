@@ -243,6 +243,7 @@ class PromptManagmentKeyboard(KeyboardTextBase):
         ADD = _("➕ Add New Prompt")
         SHOW_ALL = _("📜 Show All Prompts (sub prompts)")
         SHOW_SINGLE = _("📖 Show Single Prompt")
+        SEND_PROMPT_TO_CHANNEL = _("📢 Send Prompt to channel")
         BACK_TO_ADMIN_PANEL = ButtonsTexts.BACK_TO_ADMIN_PANEL
     
     @classmethod
@@ -253,6 +254,7 @@ class PromptManagmentKeyboard(KeyboardTextBase):
                 cls.text(_(cls.Texts.SHOW_ALL)),
                 cls.text(_(cls.Texts.SHOW_SINGLE))
             ],
+            [cls.text(_(cls.Texts.SEND_PROMPT_TO_CHANNEL))],
             [cls.text(_(cls.Texts.BACK_TO_ADMIN_PANEL))],
         ]
 
