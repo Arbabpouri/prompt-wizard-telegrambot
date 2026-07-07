@@ -1,6 +1,6 @@
 import os
 from typing import Optional
-from telethon import events
+from telethon import events, types
 from telethon.custom import Message
 from app.infrastructure.telegram.bot_client import bot
 from app.core.i18n import async_translate, _
@@ -10,6 +10,7 @@ from app.bot.keyboards.admin_panel import (
     BackToPromptManagmentOrSubmitKeyboard,
     RemovePromptKeyboard
 )
+from app.bot.keyboards.get_prompt import PromptBannerKeyboard
 from app.core.states import States
 from app.infrastructure.logging.logger import get_logger
 from app.services.user_service import user_service
@@ -395,7 +396,7 @@ async def show_all_prompts_get_uid(event: Message) -> None:
                     "📄 <b>Prompt Metadata</b>\n\n"
                     "🆔 <b>UID:</b> <code>%(uid)s</code>\n"
                     "🏷️ <b>Name:</b> %(name)s\n"
-                    "📝 <b>Text:</b>\n<code>%(text)s</code>"
+                    "📝 <b>Text:</b>\n<pre>%(text)s</pre>"
                 ) % {
                     'uid': prompt_metadata.uid,
                     'name': prompt_metadata.name,
@@ -480,7 +481,7 @@ async def show_single_prompt_get_uid(event: Message) -> None:
                 "📄 <b>Prompt Metadata Details</b>\n\n"
                 "🆔 <b>UID:</b> <code>%(uid)s</code>\n"
                 "🏷️ <b>Name:</b> %(name)s\n"
-                "📝 <b>Text:</b>\n<code>%(text)s</code>"
+                "📝 <b>Text:</b>\n<pre>%(text)s</pre>"
             ) % {
                 'uid': prompt.uid,
                 'name': prompt.name,
@@ -557,3 +558,173 @@ async def delete_prompt(event: events.CallbackQuery.Event) -> None:
             )
         finally:
             raise events.StopPropagation
+
+
+async def send_prompt_to_channel(event: Message) -> None:
+    """
+    📤 Start the process of sending a prompt to a channel
+    """
+    async with async_translate(user_id=event.sender_id):
+        try:
+            message = None
+            buttons = BackToPromptManagmentKeyboard.buttons()
+            
+            set_step = await user_service.set_user_cache(
+                telegram_user_id=event.sender_id,
+                state=States.SEND_PROMPT_TO_CHANNEL_GET_PROMPT.value
+            )
+            
+            if not set_step:
+                message = _(Messages.ERROR_IN_PROCESSING)
+                buttons = PromptManagmentKeyboard.buttons()
+                return
+            
+            message = _("🔍 Please enter the <b>Prompt UID</b> to send to channel.")
+            
+        except Exception as e:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            logger.error(f"Error in prompt management handlers", exc_info=e)
+            message = _(Messages.ERROR_IN_PROCESSING)
+            buttons = PromptManagmentKeyboard.buttons()
+        finally:
+            if message:
+                await bot.send_message(
+                    entity=event.chat_id,
+                    message=message,
+                    buttons=buttons,
+                    parse_mode='html'
+                )
+                raise events.StopPropagation
+
+
+async def send_prompt_to_channel_get_prompt(event: Message) -> None:
+    """
+    🔍 Get Prompt UID and validate before sending to channel
+    """
+    async with async_translate(user_id=event.sender_id):
+        try:
+            message = None
+            buttons = BackToPromptManagmentKeyboard.buttons()
+            
+            prompt = await prompt_service.get_prompt_by_uid(prompt_uid=event.message.message)
+            
+            if not prompt:
+                message = _("❌ <b>Prompt not found!</b>\nPlease send a valid Prompt UID.")
+                return
+            
+            set_step = await user_service.set_user_cache(
+                telegram_user_id=event.sender_id,
+                state=States.SEND_PROMPT_TO_CHANNEL_GET_CHANNEL.value,
+                target=prompt.uid
+            )
+            
+            if not set_step:
+                message = _(Messages.ERROR_IN_PROCESSING)
+                buttons = PromptManagmentKeyboard.buttons()
+                return
+            
+            message = _("📢 Please enter the <b>Channel ID</b> to send the prompt.\n\n"
+                       "📝 <i>Format: -100123456789</i>")
+            
+        except Exception as e:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            logger.error(f"Error in prompt management handlers", exc_info=e)
+            message = _(Messages.ERROR_IN_PROCESSING)
+            buttons = PromptManagmentKeyboard.buttons()
+        finally:
+            if message:
+                await bot.send_message(
+                    entity=event.chat_id,
+                    message=message,
+                    buttons=buttons,
+                    parse_mode='html'
+                )
+                raise events.StopPropagation
+
+
+async def send_prompt_to_channel_get_channel(event: Message) -> None:
+    """
+    📤 Send the selected prompt to the specified channel
+    """
+    async with async_translate(user_id=event.sender_id):
+        try:
+            message = None
+            buttons = BackToPromptManagmentKeyboard.buttons()
+            
+            channel_id: str = event.message.message
+            
+            if not channel_id.lstrip('-').isdigit():
+                message = _("❌ <b>Invalid Channel ID format!</b>\n"
+                           "Please send a valid Channel ID.\n"
+                           "📝 <i>Example: -100123456789</i>")
+                return
+            
+            user_cache = await user_service.get_user_cache(
+                telegram_user_id=event.sender_id
+            )
+            
+            if not user_cache or not user_cache.target:
+                await user_service.delete_user_cache(
+                    telegram_user_id=event.sender_id
+                )
+                message = _("❌ <b>Session expired!</b>\nPlease start the process again.")
+                buttons = PromptManagmentKeyboard.buttons()
+                return
+            
+            prompt = await prompt_service.get_prompt_by_uid(prompt_uid=user_cache.target)
+            
+            if not prompt:
+                await user_service.delete_user_cache(
+                    telegram_user_id=event.sender_id
+                )
+                message = _("❌ <b>Prompt not found!</b>\nThe prompt may have been deleted.")
+                buttons = PromptManagmentKeyboard.buttons()
+                return
+            
+            if not os.path.isfile(prompt.example_image_path):
+                await prompt_service.delete_prompt(id=prompt.id)
+                message = _("❌ <b>Prompt image file is missing!</b>\nThe prompt has been removed.")
+                buttons = PromptManagmentKeyboard.buttons()
+                return
+            
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            
+            bot_info = await bot.get_me()
+            
+            caption = _(
+                "📋 <b>%(title)s</b>\n\n"
+                "👇 <i>Click the buttons below to get the prompt</i>\n"
+                "🤖 @%(bot_username)s"
+            ) % {
+                'title': prompt.title,
+                'bot_username': bot_info.username
+            }
+            
+            await bot.send_file(
+                types.PeerChannel(int(channel_id)),
+                prompt.example_image_path,
+                caption=caption,
+                buttons=PromptBannerKeyboard.buttons(
+                    bot_username=bot_info.username,
+                    prompts_metadata=prompt.prompts
+                ),
+                parse_mode='html'
+            )
+            
+            message = _("✅ <b>Prompt sent to channel successfully!</b>")
+            buttons = PromptManagmentKeyboard.buttons()
+                        
+        except Exception as e:
+            await user_service.delete_user_cache(telegram_user_id=event.sender_id)
+            logger.error(f"Error in prompt management handlers", exc_info=e)
+            message = _(Messages.ERROR_IN_PROCESSING)
+            buttons = PromptManagmentKeyboard.buttons()
+        finally:
+            if message:
+                await bot.send_message(
+                    entity=event.chat_id,
+                    message=message,
+                    buttons=buttons,
+                    parse_mode='html'
+                )
+                raise events.StopPropagation
