@@ -16,6 +16,7 @@ from app.bot.handlers.admin import (
 )
 from app.bot.handlers.admin import prompt_manager
 from app.bot.handlers.channels import join_left_checker
+from app.bot.handlers.client.get_prompt import get_prompt
 from app.bot.keyboards.commands import Commands
 from app.core.states import States
 from app.constants.text_common import ButtonsTexts
@@ -443,6 +444,45 @@ def register_all_handlers() -> None:
         )
     )
     
+    bot.add_event_handler(
+        callback=prompt_manager.send_prompt_to_channel,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                buttons_texts=admin_panel_keyboards.PromptManagmentKeyboard.Texts.SEND_PROMPT_TO_CHANNEL,
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.send_prompt_to_channel_get_prompt,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.SEND_PROMPT_TO_CHANNEL_GET_PROMPT.value,
+                ]
+            )
+        )
+    )
+    
+    bot.add_event_handler(
+        callback=prompt_manager.send_prompt_to_channel_get_channel,
+        event=events.NewMessage(
+            incoming=True,
+            func=lambda e: set_filter(
+                e,
+                is_admin=True,
+                in_states=[
+                    States.SEND_PROMPT_TO_CHANNEL_GET_CHANNEL.value,
+                ]
+            )
+        )
+    )
     
     # endregion
 
@@ -461,5 +501,15 @@ def register_all_handlers() -> None:
         )
     )
     
+    bot.add_event_handler(
+        callback=get_prompt, 
+        event=events.NewMessage(
+            incoming=True, 
+            func=lambda e: set_filter(
+                e,
+            )
+        )
+    )
+
     # endregion
     
