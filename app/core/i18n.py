@@ -45,9 +45,7 @@ def _(text: str) -> str:
 @asynccontextmanager
 async def async_translate(language: Optional[str] = None, user_id: Optional[int] = None) -> AsyncGenerator:
     
-    lang = None
-
-    if lang and lang in settings.languages:
+    if language and language in settings.languages:
         lang = language
     else:
         
