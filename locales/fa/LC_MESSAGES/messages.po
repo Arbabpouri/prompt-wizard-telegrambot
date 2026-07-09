@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-07-09 20:21+0330\n"
-"PO-Revision-Date: 2026-02-20 15:46+0330\n"
+"PO-Revision-Date: 2026-07-09 20:21+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: fa\n"
 "Language-Team: fa <LL@li.org>\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +19,7 @@ msgstr ""
 
 #: app/bot/handlers/admin/admin_management.py:38
 msgid "👤 There are currently no administrators available to display or manage."
-msgstr "👤 در حال حاضر هیچ مدیر فعالی برای نمایش یا مدیریت وجود ندارد."
+msgstr "👤 در حال حاضر هیچ مدیری برای نمایش یا مدیریت وجود ندارد."
 
 #: app/bot/handlers/admin/admin_management.py:45
 #, python-format
@@ -33,7 +32,7 @@ msgid ""
 msgstr ""
 "📋 <b>مدیران سیستم</b>\n"
 "\n"
-"لیست مدیران:\n"
+"لیست مدیران فعال:\n"
 "\n"
 "%(admin_ids)s\n"
 
@@ -45,7 +44,7 @@ msgid ""
 msgstr ""
 "➕ <b>افزودن مدیر جدید</b>\n"
 "\n"
-"لطفاً شناسه تلگرام کاربر را وارد کنید 📝"
+"لطفاً شناسه تلگرام کاربر مورد نظر را وارد کنید 📝"
 
 #: app/bot/handlers/admin/admin_management.py:65
 #, python-format
@@ -64,12 +63,12 @@ msgstr ""
 
 #: app/bot/handlers/admin/admin_management.py:115
 msgid "⚠ You cannot add yourself to management."
-msgstr "⚠ شما نمی‌توانید خودتان را به مدیریت اضافه کنید."
+msgstr "⚠ شما نمی‌توانید خودتان را به عنوان مدیر اضافه کنید."
 
 #: app/bot/handlers/admin/admin_management.py:119
 #, python-format
 msgid "⚠️ User with ID <b>%(user_id)d</b> is already an administrator."
-msgstr "⚠️ کاربر با شناسه <b>%(user_id)d</b> قبلاً مدیر است."
+msgstr "⚠️ کاربر با شناسه <b>%(user_id)d</b> در حال حاضر مدیر است."
 
 #: app/bot/handlers/admin/admin_management.py:128
 #, python-format
@@ -78,7 +77,7 @@ msgstr "✅ مدیر با موفقیت اضافه شد! شناسه کاربر: <
 
 #: app/bot/handlers/admin/admin_management.py:132
 msgid "❌ Failed to add admin. Please try again."
-msgstr "❌ افزودن مدیر ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ افزودن مدیر ناموفق بود. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/admin_management.py:138
 msgid "⚠ You cannot remove yourself from management."
@@ -86,11 +85,11 @@ msgstr "⚠ شما نمی‌توانید خودتان را از مدیریت ح�
 
 #: app/bot/handlers/admin/admin_management.py:143
 msgid "❌ You can't remove owner"
-msgstr "❌ شما نمی‌توانید مالک ربات را حذف کنید"
+msgstr "❌ شما اجازه حذف مالک ربات را ندارید"
 
 #: app/bot/handlers/admin/admin_management.py:147
 msgid "❌ This user is not an admin."
-msgstr "❌ این کاربر مدیر نیست."
+msgstr "❌ این کاربر در لیست مدیران وجود ندارد."
 
 #: app/bot/handlers/admin/admin_management.py:156
 #, python-format
@@ -99,7 +98,7 @@ msgstr "✅ مدیر با موفقیت حذف شد! شناسه کاربر: <b>%(
 
 #: app/bot/handlers/admin/admin_management.py:159
 msgid "❌ Failed to remove admin. Please try again."
-msgstr "❌ حذف مدیر ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ حذف مدیر ناموفق بود. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/bot_stats.py:46
 #, python-format
@@ -115,20 +114,20 @@ msgid ""
 "🚫 <b>Banned Users:</b> %(banned)s\n"
 "📢 <b>Channels:</b> %(channels)s\n"
 msgstr ""
-"📊 <b>آمار داشبورد</b>\n"
+"📊 <b>آمار و ارقام داشبورد</b>\n"
 "\n"
 "👥 <b>کل کاربران:</b> %(users_num)s\n"
 "📅 <b>کاربران امروز:</b> %(users_today)s\n"
 "📆 <b>کاربران ۷ روز اخیر:</b> %(users_week)s\n"
 "🗓 <b>کاربران ۳۰ روز اخیر:</b> %(users_month)s\n"
 "\n"
-"👑 <b>مدیران:</b> %(admins)s\n"
+"👑 <b>تعداد مدیران:</b> %(admins)s\n"
 "🚫 <b>کاربران مسدود شده:</b> %(banned)s\n"
-"📢 <b>کانال‌ها:</b> %(channels)s\n"
+"📢 <b>کانال‌های متصل:</b> %(channels)s\n"
 
 #: app/bot/handlers/admin/broadcast_message_panel.py:31
 msgid "✅ Please enter the Telegram ID of the user you want to send message 📨."
-msgstr "✅ لطفاً شناسه تلگرام کاربری که می‌خواهید پیام ارسال کنید را وارد کنید 📨."
+msgstr "✅ لطفاً شناسه تلگرام کاربری که می‌خواهید پیام ارسال کنید را وارد نمایید 📨."
 
 #: app/bot/handlers/admin/broadcast_message_panel.py:136
 msgid "📬 Your message has been queued for sending ... ."
@@ -140,11 +139,11 @@ msgid ""
 "the channel to the bot."
 msgstr ""
 "⚠ لطفاً ابتدا ربات را به عنوان مدیر کانال اضافه کنید، سپس یک پیام از کانال "
-"به ربات فوروارد کنید."
+"به ربات فوروارد نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:68
 msgid "⛔ This channel already exis."
-msgstr "⛔ این کانال قبلاً وجود دارد."
+msgstr "⛔ این کانال قبلاً در سیستم ثبت شده است."
 
 #: app/bot/handlers/admin/channel_management.py:82
 #, python-format
@@ -156,8 +155,8 @@ msgid ""
 "⚠️ Failed to add channel. Please make sure the bot is an admin in the "
 "channel and try again."
 msgstr ""
-"⚠️ افزودن کانال ناموفق بود. لطفاً مطمئن شوید ربات در کانال مدیر است و دوباره "
-"تلاش کنید."
+"⚠️ افزودن کانال ناموفق بود. لطفاً از مدیر بودن ربات در کانال اطمینان حاصل "
+"کنید و دوباره تلاش نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:130
 #, python-format
@@ -167,7 +166,7 @@ msgstr "✅ کانال <code>%(channel_id)d</code> با موفقیت حذف شد
 #: app/bot/handlers/admin/channel_management.py:133
 #, python-format
 msgid "⚠️ Failed to delete channel <code>%(channel_id)d</code>."
-msgstr "⚠️ حذف کانال <code>%(channel_id)d</code> ناموفق بود."
+msgstr "⚠️ حذف کانال <code>%(channel_id)d</code> با شکست مواجه شد."
 
 #: app/bot/handlers/admin/dashboard.py:31
 msgid ""
@@ -176,10 +175,10 @@ msgid ""
 "This is your <i>Main Dashboard</i>.\n"
 "Manage your channels, users, and broadcast messages all from here. 🚀"
 msgstr ""
-"<b>👋 خوش آمدید مدیر!</b>\n"
+"<b>👋 خوش آمدید مدیر گرامی!</b>\n"
 "\n"
 "این <i>داشبورد اصلی</i> شماست.\n"
-"از اینجا می‌توانید کانال‌ها، کاربران و پیام‌های همگانی را مدیریت کنید. 🚀"
+"از اینجا می‌توانید کانال‌ها، کاربران و پیام‌های همگانی را مدیریت نمایید. 🚀"
 
 #: app/bot/handlers/admin/dashboard.py:39
 msgid ""
@@ -189,7 +188,8 @@ msgid ""
 msgstr ""
 "<b>🛠 پنل مدیریت مدیران</b>\n"
 "\n"
-"در اینجا می‌توانید مدیران را اضافه یا حذف کنید و دسترسی‌ها را کنترل نمایید. 🔑"
+"در این بخش می‌توانید مدیران را اضافه یا حذف کرده و سطح دسترسی آن‌ها را "
+"کنترل نمایید. 🔑"
 
 #: app/bot/handlers/admin/dashboard.py:46
 msgid ""
@@ -199,7 +199,7 @@ msgid ""
 msgstr ""
 "<b>👥 پنل مدیریت کاربران</b>\n"
 "\n"
-"مشاهده، مدیریت یا مسدود کردن کاربران. جامعه خود را ایمن و منظم نگه دارید. ✅"
+"مشاهده، مدیریت و مسدودسازی کاربران. جامعه خود را ایمن و منظم نگه دارید. ✅"
 
 #: app/bot/handlers/admin/dashboard.py:53
 msgid ""
@@ -208,9 +208,10 @@ msgid ""
 "Send messages to all users or target groups. Reach your audience "
 "instantly! ✉️"
 msgstr ""
-"<b>📢 پنل پیام همگانی</b>\n"
+"<b>📢 پنل ارسال پیام همگانی</b>\n"
 "\n"
-"ارسال پیام به همه کاربران یا گروه‌های هدف. فوری به مخاطبان خود برسید! ✉️"
+"ارسال پیام به تمام کاربران یا گروه‌های هدف. در کمترین زمان به مخاطبان خود "
+"برسید! ✉️"
 
 #: app/bot/handlers/admin/dashboard.py:60
 msgid ""
@@ -220,7 +221,8 @@ msgid ""
 msgstr ""
 "<b>📺 پنل مدیریت کانال‌ها</b>\n"
 "\n"
-"مدیریت کانال‌ها، پست‌ها و دسترسی‌ها. محتوای خود را منظم نگه دارید. 📝"
+"مدیریت کانال‌ها، پست‌ها و دسترسی‌ها. محتوای خود را منظم و سازمان‌دهی شده "
+"نگه دارید. 📝"
 
 #: app/bot/handlers/admin/dashboard.py:67
 msgid ""
@@ -231,8 +233,8 @@ msgid ""
 msgstr ""
 "<b>⚙️ پنل تنظیمات</b>\n"
 "\n"
-"تنظیمات ربات، اولویت‌ها و سایر گزینه‌ها را برای سفارشی‌سازی تجربه خود "
-"پیکربندی کنید. 🛠"
+"تنظیمات ربات، اولویت‌ها و سایر گزینه‌ها را برای سفارشی‌سازی تجربه کاربری "
+"خود پیکربندی کنید. 🛠"
 
 #: app/bot/handlers/admin/dashboard.py:74
 msgid ""
@@ -241,42 +243,43 @@ msgid ""
 "Manage prompts, templates, and user interactions. Enhance user "
 "engagement. ✨"
 msgstr ""
-"<b>💡 پنل مدیریت پرامپت</b>\n"
+"<b>💡 پنل مدیریت پرامپت‌ها</b>\n"
 "\n"
-"مدیریت پرامپت‌ها، قالب‌ها و تعاملات کاربران. افزایش تعامل کاربران. ✨"
+"مدیریت پرامپت‌ها، قالب‌ها و تعاملات کاربران. افزایش تعامل و مشارکت کاربران "
+"با ربات. ✨"
 
 #: app/bot/handlers/admin/prompt_manager.py:39
 #: app/bot/handlers/admin/prompt_manager.py:84
 #: app/bot/handlers/admin/prompt_manager.py:123
 #: app/bot/handlers/admin/prompt_manager.py:138
 msgid "❌ Failed to set the state for adding a new prompt. Please try again."
-msgstr "❌ تنظیم وضعیت برای افزودن پرامپت جدید ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ تنظیم وضعیت برای افزودن پرامپت جدید با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:42
 #: app/bot/handlers/admin/prompt_manager.py:70
 msgid "🖼️ Please send the <b>image example</b> for the new prompt."
-msgstr "🖼️ لطفاً <b>نمونه تصویر</b> را برای پرامپت جدید ارسال کنید."
+msgstr "🖼️ لطفاً <b>نمونه تصویر</b> مرتبط با پرامپت جدید را ارسال کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:87
 #: app/bot/handlers/admin/prompt_manager.py:115
 msgid "📝 Please send the <b>prompt title</b>."
-msgstr "📝 لطفاً <b>عنوان پرامپت</b> را ارسال کنید."
+msgstr "📝 لطفاً <b>عنوان پرامپت</b> را وارد کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:141
 msgid "🏷️ Please send the <b>prompt button name</b>."
-msgstr "🏷️ لطفاً <b>نام دکمه پرامپت</b> را ارسال کنید."
+msgstr "🏷️ لطفاً <b>نام دکمه پرامپت</b> را تعیین کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:169
 msgid "🏷️ Please send the <b>prompt name</b>."
-msgstr "🏷️ لطفاً <b>نام پرامپت</b> را ارسال کنید."
+msgstr "🏷️ لطفاً <b>نام پرامپت</b> را وارد کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:177
 msgid "⚠️ Please add at least one prompt metadata. No prompts exist."
-msgstr "⚠️ لطفاً حداقل یک متادیتا برای پرامپت اضافه کنید. هیچ پرامپتی وجود ندارد."
+msgstr "⚠️ لطفاً حداقل یک متادیتا برای پرامپت تعریف کنید. هیچ پرامپتی وجود ندارد."
 
 #: app/bot/handlers/admin/prompt_manager.py:194
 msgid "❌ Failed to create the prompt. Please try again."
-msgstr "❌ ایجاد پرامپت ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ ساخت پرامپت جدید ناموفق بود. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:216
 #, python-format
@@ -284,17 +287,17 @@ msgid ""
 "✅ <b>Prompt added successfully!</b>\n"
 "📋 Prompt ID: <code>%(prompt_id)s</code>"
 msgstr ""
-"✅ <b>پرامپت با موفقیت اضافه شد!</b>\n"
+"✅ <b>پرامپت با موفقیت ایجاد شد!</b>\n"
 "📋 شناسه پرامپت: <code>%(prompt_id)s</code>"
 
 #: app/bot/handlers/admin/prompt_manager.py:231
 msgid "❌ Failed to save prompt name. Please try again."
-msgstr "❌ ذخیره نام پرامپت ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ ذخیره نام پرامپت با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:240
 #: app/bot/handlers/admin/prompt_manager.py:291
 msgid "❌ Failed to set the state. Please try again."
-msgstr "❌ تنظیم وضعیت ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ تنظیم وضعیت با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:243
 #: app/bot/handlers/admin/prompt_manager.py:271
@@ -303,7 +306,7 @@ msgstr "📝 لطفاً <b>متن پرامپت</b> را ارسال کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:282
 msgid "❌ Failed to save prompt text. Please try again."
-msgstr "❌ ذخیره متن پرامپت ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ ذخیره متن پرامپت با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:294
 #, python-format
@@ -311,12 +314,12 @@ msgid ""
 "🔄 If you're done, select <b>%(submit)s</b>\n"
 "📝 Otherwise, send the next prompt name."
 msgstr ""
-"🔄 اگر کارتان تمام شد، <b>%(submit)s</b> را انتخاب کنید\n"
-"📝 در غیر این صورت، نام پرامپت بعدی را ارسال کنید."
+"🔄 در صورت اتمام کار، <b>%(submit)s</b> را انتخاب کنید\n"
+"📝 در غیر این صورت، نام پرامپت بعدی را ارسال نمایید."
 
 #: app/bot/handlers/admin/prompt_manager.py:334
 msgid "🔍 Please enter the <b>Prompt UID</b> to view all details."
-msgstr "🔍 لطفاً <b>UID پرامپت</b> را برای مشاهده تمام جزئیات وارد کنید."
+msgstr "🔍 لطفاً <b>UID پرامپت</b> را برای مشاهده جزئیات کامل وارد کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:363
 #: app/bot/handlers/admin/prompt_manager.py:476
@@ -324,16 +327,16 @@ msgid ""
 "❌ <b>Prompt not found!</b>\n"
 "Please check the UID and try again."
 msgstr ""
-"❌ <b>پرامپت یافت نشد!</b>\n"
-"لطفاً UID را بررسی کرده و دوباره تلاش کنید."
+"❌ <b>پرامپت مورد نظر یافت نشد!</b>\n"
+"لطفاً UID را بررسی کرده و مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:369
 msgid ""
 "❌ <b>Prompt data is corrupted!</b>\n"
 "The prompt has been removed."
 msgstr ""
-"❌ <b>داده‌های پرامپت خراب است!</b>\n"
-"پرامپت حذف شده است."
+"❌ <b>داده‌های پرامپت دچار مشکل شده است!</b>\n"
+"پرامپت از سیستم حذف شده است."
 
 #: app/bot/handlers/admin/prompt_manager.py:375
 #, python-format
@@ -348,7 +351,7 @@ msgstr ""
 "\n"
 "🆔 <b>UID:</b> <code>%(uid)s</code>\n"
 "📝 <b>عنوان:</b> %(title)s\n"
-"📊 <b>تعداد متادیتا:</b> %(num)d"
+"📊 <b>تعداد متادیتاها:</b> %(num)d"
 
 #: app/bot/handlers/admin/prompt_manager.py:396
 #, python-format
@@ -429,15 +432,15 @@ msgid ""
 "❌ <b>Session expired!</b>\n"
 "Please start the process again."
 msgstr ""
-"❌ <b>جلسه منقضی شد!</b>\n"
-"لطفاً فرآیند را دوباره شروع کنید."
+"❌ <b>جلسه کاری منقضی شد!</b>\n"
+"لطفاً فرآیند را از ابتدا شروع کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:680
 msgid ""
 "❌ <b>Prompt not found!</b>\n"
 "The prompt may have been deleted."
 msgstr ""
-"❌ <b>پرامپت یافت نشد!</b>\n"
+"❌ <b>پرامپت مورد نظر یافت نشد!</b>\n"
 "احتمالاً پرامپت حذف شده است."
 
 #: app/bot/handlers/admin/prompt_manager.py:686
@@ -446,7 +449,7 @@ msgid ""
 "The prompt has been removed."
 msgstr ""
 "❌ <b>فایل تصویر پرامپت وجود ندارد!</b>\n"
-"پرامپت حذف شده است."
+"پرامپت از سیستم حذف شده است."
 
 #: app/bot/handlers/admin/prompt_manager.py:695
 #, python-format
@@ -458,7 +461,7 @@ msgid ""
 msgstr ""
 "📋 <b>%(title)s</b>\n"
 "\n"
-"👇 <i>برای دریافت پرامپت روی دکمه‌های زیر کلیک کنید</i>\n"
+"👇 <i>برای دریافت پرامپت، روی دکمه‌های زیر کلیک کنید</i>\n"
 "🤖 @%(bot_username)s"
 
 #: app/bot/handlers/admin/prompt_manager.py:714
@@ -475,11 +478,11 @@ msgstr "💲 لطفاً مبلغ پاداش معرفی جدید را وارد ک
 
 #: app/bot/handlers/admin/settings_management.py:79
 msgid "❌ Please send a valid number."
-msgstr "❌ لطفاً یک عدد معتبر ارسال کنید."
+msgstr "❌ لطفاً یک عدد معتبر وارد کنید."
 
 #: app/bot/handlers/admin/settings_management.py:85
 msgid "❌ The amount cannot be negative. Please send a valid number."
-msgstr "❌ مبلغ نمی‌تواند منفی باشد. لطفاً یک عدد معتبر ارسال کنید."
+msgstr "❌ مبلغ نمی‌تواند منفی باشد. لطفاً یک عدد معتبر وارد کنید."
 
 #: app/bot/handlers/admin/settings_management.py:100
 msgid "✅ Bonus updated successfully."
@@ -487,7 +490,7 @@ msgstr "✅ پاداش با موفقیت به‌روزرسانی شد."
 
 #: app/bot/handlers/admin/user_management.py:29
 msgid "🔍 Please enter the Telegram ID of the user you want to search for 📝."
-msgstr "🔍 لطفاً شناسه تلگرام کاربر مورد نظر برای جستجو را وارد کنید 📝."
+msgstr "🔍 لطفاً شناسه تلگرام کاربر مورد جستجو را وارد کنید 📝."
 
 #: app/bot/handlers/admin/user_management.py:33
 msgid "⛔ Please enter the Telegram ID of the user you want to ban 📝."
@@ -499,19 +502,19 @@ msgstr "✅ لطفاً شناسه تلگرام کاربری که می‌خواه
 
 #: app/bot/handlers/admin/user_management.py:41
 msgid "💰 Please enter the Telemgram ID to increase the user's balance by 💵."
-msgstr "💰 لطفاً شناسه تلگرام را برای افزایش موجودی کاربر وارد کنید 💵."
+msgstr "💰 لطفاً شناسه تلگرام کاربر را برای افزایش موجودی وارد کنید 💵."
 
 #: app/bot/handlers/admin/user_management.py:45
 msgid "💸 Please enter the Telegram ID to decrease the user's balance by 💵."
-msgstr "💸 لطفاً شناسه تلگرام را برای کاهش موجودی کاربر وارد کنید 💵."
+msgstr "💸 لطفاً شناسه تلگرام کاربر را برای کاهش موجودی وارد کنید 💵."
 
 #: app/bot/handlers/admin/user_management.py:49
 msgid "🎁 Please enter the amount to give to all users 💰."
-msgstr "🎁 لطفاً مبلغی را برای هدیه به همه کاربران وارد کنید 💰."
+msgstr "🎁 لطفاً مبلغ مورد نظر برای اهدا به تمام کاربران را وارد کنید 💰."
 
 #: app/bot/handlers/admin/user_management.py:53
 msgid "⚡ Please enter the amount to take from all users 💸."
-msgstr "⚡ لطفاً مبلغی را برای کسر از همه کاربران وارد کنید 💸."
+msgstr "⚡ لطفاً مبلغ مورد نظر برای کسر از تمام کاربران را وارد کنید 💸."
 
 #: app/bot/handlers/admin/user_management.py:113
 #, python-format
@@ -527,36 +530,36 @@ msgstr ""
 "\n"
 "• شناسه کاربر: <code>%(user_id)d</code>\n"
 "• موجودی: <b>%(balance)d</b>\n"
-"• مدیر: %(is_admin)s\n"
-"• مسدود شده: %(is_banned)s"
+"• وضعیت مدیر بودن: %(is_admin)s\n"
+"• وضعیت مسدودیت: %(is_banned)s"
 
 #: app/bot/handlers/admin/user_management.py:129
 msgid "⚠ You can't ban your self."
-msgstr "⚠ شما نمی‌توانید خودتان را مسدود کنید."
+msgstr "⚠ شما نمی‌توانید حساب کاربری خودتان را مسدود کنید."
 
 #: app/bot/handlers/admin/user_management.py:135
 #, python-format
 msgid "⛔ User with ID <b>%(user_id)d</b> has been banned."
-msgstr "⛔ کاربر با شناسه <b>%(user_id)d</b> مسدود شد."
+msgstr "⛔ کاربر با شناسه <b>%(user_id)d</b> با موفقیت مسدود شد."
 
 #: app/bot/handlers/admin/user_management.py:138
 #, python-format
 msgid "❌ Failed to ban user with ID <b>%(user_id)d</b>."
-msgstr "❌ مسدود کردن کاربر با شناسه <b>%(user_id)d</b> ناموفق بود."
+msgstr "❌ مسدودسازی کاربر با شناسه <b>%(user_id)d</b> با شکست مواجه شد."
 
 #: app/bot/handlers/admin/user_management.py:143
 msgid "⚠ You can't unban your self."
-msgstr "⚠ شما نمی‌توانید خودتان را رفع مسدودیت کنید."
+msgstr "⚠ شما نمی‌توانید حساب کاربری خودتان را رفع مسدودیت کنید."
 
 #: app/bot/handlers/admin/user_management.py:148
 #, python-format
 msgid "✅ User with ID <b>%(user_id)d</b> has been unbanned."
-msgstr "✅ کاربر با شناسه <b>%(user_id)d</b> رفع مسدودیت شد."
+msgstr "✅ کاربر با شناسه <b>%(user_id)d</b> با موفقیت رفع مسدودیت شد."
 
 #: app/bot/handlers/admin/user_management.py:151
 #, python-format
 msgid "❌ Failed to unban user with ID <b>%(user_id)d</b>."
-msgstr "❌ رفع مسدودیت کاربر با شناسه <b>%(user_id)d</b> ناموفق بود."
+msgstr "❌ رفع مسدودیت کاربر با شناسه <b>%(user_id)d</b> با شکست مواجه شد."
 
 #: app/bot/handlers/admin/user_management.py:160
 #, python-format
@@ -578,11 +581,11 @@ msgstr ""
 
 #: app/bot/handlers/admin/user_management.py:199
 msgid "❌ Amount must be number 💰."
-msgstr "❌ مبلغ باید عدد باشد 💰."
+msgstr "❌ مبلغ وارد شده باید عدد باشد 💰."
 
 #: app/bot/handlers/admin/user_management.py:221
 msgid "❌ Failed to update user balance. Please try again."
-msgstr "❌ به‌روزرسانی موجودی کاربر ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ بروزرسانی موجودی کاربر با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/user_management.py:231
 #, python-format
@@ -608,14 +611,14 @@ msgid ""
 "💰 Amount: %(amount)s\n"
 "📊 Current Balance: %(balance)s"
 msgstr ""
-"💳 موجودی شما %(action)s شد.\n"
+"💳 موجودی شما با موفقیت %(action)s شد.\n"
 "\n"
 "💰 مبلغ: %(amount)s\n"
 "📊 موجودی فعلی: %(balance)s"
 
 #: app/bot/handlers/admin/user_management.py:272
 msgid "❌ Failed to update balance for all users. Please try again."
-msgstr "❌ به‌روزرسانی موجودی برای همه کاربران ناموفق بود. لطفاً دوباره تلاش کنید."
+msgstr "❌ بروزرسانی موجودی تمام کاربران با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
 
 #: app/bot/handlers/admin/user_management.py:301
 #, python-format
@@ -623,20 +626,20 @@ msgid ""
 "✅ Balance for all users has been %(action)s with %(amount)s .\n"
 "\n"
 msgstr ""
-"✅ موجودی همه کاربران با مبلغ %(amount)s %(action)s شد.\n"
+"✅ موجودی تمام کاربران به مبلغ %(amount)s با موفقیت %(action)s شد.\n"
 "\n"
 
 #: app/bot/handlers/channels/join_left_checker.py:57
 msgid "⚠ You have left the channel. Your access has been revoked."
-msgstr "⚠ شما کانال را ترک کرده‌اید. دسترسی شما لغو شد."
+msgstr "⚠ شما کانال را ترک کرده‌اید. دسترسی شما لغو گردید."
 
 #: app/bot/handlers/client/get_prompt.py:35
 msgid ""
 "❌ <b>Prompt not found!</b>\n"
 "The requested prompt may have been deleted."
 msgstr ""
-"❌ <b>پرامپت یافت نشد!</b>\n"
-"پرامپت درخواستی ممکن است حذف شده باشد."
+"❌ <b>پرامپت درخواستی یافت نشد!</b>\n"
+"احتمالاً پرامپت مورد نظر حذف شده است."
 
 #: app/bot/handlers/client/get_prompt.py:44
 #, python-format
@@ -652,7 +655,7 @@ msgstr ""
 "📋 <b>%(title)s</b>\n"
 "\n"
 "🏷️ <b>پرامپت برای :</b> %(name)s\n"
-"📝 <b>پرامپت:</b>\n"
+"📝 <b>متن پرامپت:</b>\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
 "🤖 @%(bot_username)s"
@@ -669,8 +672,8 @@ msgid ""
 "🎉 <b>Great news!</b>\n"
 "🤝 Thanks for adding a new referral!"
 msgstr ""
-"🎉 <b>خبر خوب!</b>\n"
-"🤝 با تشکر از شما برای معرفی یک کاربر جدید!"
+"🎉 <b>خبر خوش!</b>\n"
+"🤝 از شما برای معرفی یک کاربر جدید سپاسگزاریم!"
 
 #: app/bot/handlers/others/back.py:31
 msgid ""
@@ -679,10 +682,10 @@ msgid ""
 "You are now back in the Admin Management panel. Manage your admins and "
 "permissions here."
 msgstr ""
-"<b>🔙 بازگشت به مدیریت مدیران</b>\n"
+"<b>🔙 بازگشت به پنل مدیریت مدیران</b>\n"
 "\n"
-"شما به پنل مدیریت مدیران بازگشتید. در اینجا می‌توانید مدیران و دسترسی‌ها را "
-"مدیریت کنید."
+"شما به پنل مدیریت مدیران بازگشتید. در این بخش می‌توانید مدیران و سطح "
+"دسترسی‌ها را مدیریت نمایید."
 
 #: app/bot/handlers/others/back.py:38
 msgid ""
@@ -693,8 +696,8 @@ msgid ""
 msgstr ""
 "<b>📢 بازگشت به پنل پیام همگانی</b>\n"
 "\n"
-"شما به پنل پیام همگانی بازگشتید. در اینجا می‌توانید به کاربران خود پیام "
-"ارسال کنید."
+"شما به پنل ارسال پیام همگانی بازگشتید. از اینجا می‌توانید برای کاربران خود "
+"پیام ارسال کنید."
 
 #: app/bot/handlers/others/back.py:45
 msgid ""
@@ -703,7 +706,258 @@ msgid ""
 "You are now back in the Channel Management panel. Manage your channels "
 "and posts here."
 msgstr ""
-"<b>📺 Back to Channel Management</b>\n"
+"<b>📺 بازگشت به پنل مدیریت کانال‌ها</b>\n"
 "\n"
-"You're now back in the Channel Management panel. Manage your channels "
-"and posts here."
+"شما به پنل مدیریت کانال‌ها بازگشتید. در این بخش می‌توانید کانال‌ها و پست‌ها "
+"را مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:52
+msgid ""
+"<b>👥 Back to User Management</b>\n"
+"\n"
+"You are now back in the User Management panel. View and manage your users"
+" here."
+msgstr ""
+"<b>👥 بازگشت به پنل مدیریت کاربران</b>\n"
+"\n"
+"شما به پنل مدیریت کاربران بازگشتید. در اینجا می‌توانید کاربران را مشاهده و "
+"مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:59
+msgid ""
+"<b>🧠 Back to Prompt Management</b>\n"
+"\n"
+"You are now back in the Prompt Management panel. View and manage your "
+"users here."
+msgstr ""
+"<b>🧠 بازگشت به پنل مدیریت پرامپت‌ها</b>\n"
+"\n"
+"شما به پنل مدیریت پرامپت‌ها بازگشتید. در این بخش می‌توانید پرامپت‌ها را "
+"مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:66
+msgid ""
+"<b>👑 Back to Admin Panel</b>\n"
+"\n"
+"You are now back in the Admin panel. View and manage your bot here."
+msgstr ""
+"<b>👑 بازگشت به پنل مدیریت</b>\n"
+"\n"
+"شما به پنل مدیریت بازگشتید. از اینجا می‌توانید ربات خود را مدیریت کنید."
+
+#: app/bot/handlers/others/back.py:111
+msgid ""
+"<b>🔙 Back to Main Menu</b>\n"
+"\n"
+"You are now back in the main menu."
+msgstr ""
+"<b>🔙 بازگشت به منوی اصلی</b>\n"
+"\n"
+"شما به منوی اصلی بازگشتید."
+
+#: app/bot/keyboards/admin_panel.py:13
+msgid "📊 Bot Statistics"
+msgstr "📊 آمار ربات"
+
+#: app/bot/keyboards/admin_panel.py:14
+msgid "🛡 Admin Management"
+msgstr "🛡 مدیریت مدیران"
+
+#: app/bot/keyboards/admin_panel.py:15
+msgid "👥 User Management"
+msgstr "👥 مدیریت کاربران"
+
+#: app/bot/keyboards/admin_panel.py:16
+msgid "📢 Channel Management"
+msgstr "📢 مدیریت کانال‌ها"
+
+#: app/bot/keyboards/admin_panel.py:17
+msgid "✉️ Broadcast Message"
+msgstr "✉️ پیام همگانی"
+
+#: app/bot/keyboards/admin_panel.py:18
+msgid "⚙️ Bot Settings"
+msgstr "⚙️ تنظیمات ربات"
+
+#: app/bot/keyboards/admin_panel.py:19
+msgid "🧠 Prompt Managment"
+msgstr "🧠 مدیریت پرامپت‌ها"
+
+#: app/bot/keyboards/admin_panel.py:38
+msgid "👤 View Admins"
+msgstr "👤 مشاهده مدیران"
+
+#: app/bot/keyboards/admin_panel.py:39
+msgid "➕ Add Admin"
+msgstr "➕ افزودن مدیر"
+
+#: app/bot/keyboards/admin_panel.py:40
+msgid "➖ Remove Admin"
+msgstr "➖ حذف مدیر"
+
+#: app/bot/keyboards/admin_panel.py:58
+msgid "🔎 Search User"
+msgstr "🔎 جستجوی کاربر"
+
+#: app/bot/keyboards/admin_panel.py:59
+msgid "🚫 Ban User"
+msgstr "🚫 مسدود کردن کاربر"
+
+#: app/bot/keyboards/admin_panel.py:60
+msgid "✅ Unban User"
+msgstr "✅ رفع مسدودیت کاربر"
+
+#: app/bot/keyboards/admin_panel.py:61
+msgid "💰 Increase Balance"
+msgstr "💰 افزایش موجودی"
+
+#: app/bot/keyboards/admin_panel.py:62
+msgid "💸 Decrease Balance"
+msgstr "💸 کاهش موجودی"
+
+#: app/bot/keyboards/admin_panel.py:63
+msgid "🎁 Give Balance to All"
+msgstr "🎁 اهدا به همه کاربران"
+
+#: app/bot/keyboards/admin_panel.py:64
+msgid "⚡ Take Balance from All"
+msgstr "⚡ کسر از همه کاربران"
+
+#: app/bot/keyboards/admin_panel.py:90
+msgid "📤 Send to One User"
+msgstr "📤 ارسال به یک کاربر"
+
+#: app/bot/keyboards/admin_panel.py:91
+msgid "📤 Send to All Users"
+msgstr "📤 ارسال به همه کاربران"
+
+#: app/bot/keyboards/admin_panel.py:92
+msgid "🔁 Forward to One User"
+msgstr "🔁 فوروارد به یک کاربر"
+
+#: app/bot/keyboards/admin_panel.py:93
+msgid "🔁 Forward to All Users"
+msgstr "🔁 فوروارد به همه کاربران"
+
+#: app/bot/keyboards/admin_panel.py:137
+msgid "Delete Channel 🗑."
+msgstr "حذف کانال 🗑"
+
+#: app/bot/keyboards/admin_panel.py:146
+msgid "➕ Add New Channel"
+msgstr "➕ افزودن کانال جدید"
+
+#: app/bot/keyboards/admin_panel.py:156
+msgid "🔄 Change Referral Bonus"
+msgstr "🔄 تغییر پاداش معرفی"
+
+#: app/bot/keyboards/admin_panel.py:157
+msgid "🔄 Change Start Bonus"
+msgstr "🔄 تغییر پاداش شروع"
+
+#: app/bot/keyboards/admin_panel.py:172
+msgid "🔙 Back to Settings Management"
+msgstr "🔙 بازگشت به مدیریت تنظیمات"
+
+#: app/bot/keyboards/admin_panel.py:184
+msgid "🔙 Back to Admin Management"
+msgstr "🔙 بازگشت به مدیریت مدیران"
+
+#: app/bot/keyboards/admin_panel.py:198
+msgid "🔙 Back to User Management"
+msgstr "🔙 بازگشت به مدیریت کاربران"
+
+#: app/bot/keyboards/admin_panel.py:213
+msgid "🔙 Back to Broadcast Panel"
+msgstr "🔙 بازگشت به پنل پیام همگانی"
+
+#: app/bot/keyboards/admin_panel.py:228
+msgid "🔙 Back to Channel Management"
+msgstr "🔙 بازگشت به مدیریت کانال‌ها"
+
+#: app/bot/keyboards/admin_panel.py:243
+msgid "➕ Add New Prompt"
+msgstr "➕ افزودن پرامپت جدید"
+
+#: app/bot/keyboards/admin_panel.py:244
+msgid "📜 Show All Prompts (sub prompts)"
+msgstr "📜 نمایش همه پرامپت‌ها"
+
+#: app/bot/keyboards/admin_panel.py:245
+msgid "📖 Show Single Prompt"
+msgstr "📖 نمایش یک پرامپت"
+
+#: app/bot/keyboards/admin_panel.py:246
+msgid "📢 Send Prompt to channel"
+msgstr "📢 ارسال پرامپت به کانال"
+
+#: app/bot/keyboards/admin_panel.py:265 app/bot/keyboards/admin_panel.py:281
+msgid "🔙 Back to Prompt Management"
+msgstr "🔙 بازگشت به مدیریت پرامپت‌ها"
+
+#: app/bot/keyboards/admin_panel.py:280
+msgid "✅ Submit"
+msgstr "✅ ثبت"
+
+#: app/bot/keyboards/admin_panel.py:305
+msgid "🗑 Remove Prompt (remove all sub prompts)"
+msgstr "🗑 حذف پرامپت (همراه با تمام زیرمجموعه‌ها)"
+
+#: app/bot/keyboards/user_panel.py:30
+msgid "🔃 Check Membership"
+msgstr "🔃 بررسی عضویت"
+
+#: app/constants/text_common.py:5
+msgid "⬅️ Back to Admin Panel"
+msgstr "⬅️ بازگشت به پنل مدیریت"
+
+#: app/constants/text_common.py:8
+msgid "⚠️ An error occurred while processing your request. Please try again."
+msgstr "⚠️ هنگام پردازش درخواست شما خطایی رخ داد. لطفاً مجدداً تلاش کنید."
+
+#: app/constants/text_common.py:9
+msgid "❌ Invalid command entered. Please select a valid option from the panel."
+msgstr "❌ دستور نامعتبر وارد شده است. لطفاً یک گزینه معتبر از پنل انتخاب کنید."
+
+#: app/constants/text_common.py:10
+#, python-format
+msgid "⚠️ No user found with ID <b>%(user_id)d</b>."
+msgstr "⚠️ کاربری با شناسه <b>%(user_id)d</b> یافت نشد."
+
+#: app/constants/text_common.py:11
+msgid "⚠️ Invalid user ID."
+msgstr "⚠️ شناسه کاربر نامعتبر است."
+
+#: app/constants/text_common.py:12
+msgid "increased"
+msgstr "افزایش یافت"
+
+#: app/constants/text_common.py:13
+msgid "decreased"
+msgstr "کاهش یافت"
+
+#: app/constants/text_common.py:14
+msgid ""
+"✉ Please send me the message you want to broadcast. You can also include "
+"media if you wish."
+msgstr ""
+"✉ لطفاً پیام مورد نظر برای ارسال همگانی را ارسال کنید. در صورت تمایل "
+"می‌توانید رسانه (تصویر، ویدئو و ...) نیز همراه آن ارسال کنید."
+
+#: app/constants/text_common.py:16
+msgid ""
+"<b>👋 Welcome!</b>\n"
+"\n"
+"Glad to see you here! This is your <i>Main Dashboard</i> 🚀.\n"
+"From here, you can explore all the features, manage your settings, and "
+"start your journey with us. ✨\n"
+"\n"
+"Use the buttons below to navigate and get started!"
+msgstr ""
+"<b>👋 خوش آمدید!</b>\n"
+"\n"
+"از دیدن شما در اینجا خرسندیم! این <i>داشبورد اصلی</i> شماست 🚀.\n"
+"از اینجا می‌توانید به تمام امکانات دسترسی داشته باشید، تنظیمات خود را مدیریت "
+"کنید و سفر خود را با ما آغاز نمایید. ✨\n"
+"\n"
+"برای شروع و حرکت در پنل، از دکمه‌های زیر استفاده کنید!"
