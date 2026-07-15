@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-09 20:21+0330\n"
+"POT-Creation-Date: 2026-07-15 14:20+0330\n"
 "PO-Revision-Date: 2026-07-09 20:21+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -140,8 +139,8 @@ msgid ""
 "⚠ Please first make the bot a channel admin, then forward a message from "
 "the channel to the bot."
 msgstr ""
-"⚠ لطفاً ابتدا ربات را به عنوان مدیر کانال اضافه کنید، سپس یک پیام از کانال "
-"به ربات فوروارد نمایید."
+"⚠ لطفاً ابتدا ربات را به عنوان مدیر کانال اضافه کنید، سپس یک پیام از "
+"کانال به ربات فوروارد نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:68
 msgid "⛔ This channel already exis."
@@ -157,8 +156,8 @@ msgid ""
 "⚠️ Failed to add channel. Please make sure the bot is an admin in the "
 "channel and try again."
 msgstr ""
-"⚠️ افزودن کانال ناموفق بود. لطفاً از مدیر بودن ربات در کانال اطمینان حاصل "
-"کنید و دوباره تلاش نمایید."
+"⚠️ افزودن کانال ناموفق بود. لطفاً از مدیر بودن ربات در کانال اطمینان حاصل"
+" کنید و دوباره تلاش نمایید."
 
 #: app/bot/handlers/admin/channel_management.py:130
 #, python-format
@@ -212,8 +211,8 @@ msgid ""
 msgstr ""
 "<b>📢 پنل ارسال پیام همگانی</b>\n"
 "\n"
-"ارسال پیام به تمام کاربران یا گروه‌های هدف. در کمترین زمان به مخاطبان خود "
-"برسید! ✉️"
+"ارسال پیام به تمام کاربران یا گروه‌های هدف. در کمترین زمان به مخاطبان خود"
+" برسید! ✉️"
 
 #: app/bot/handlers/admin/dashboard.py:60
 msgid ""
@@ -247,15 +246,17 @@ msgid ""
 msgstr ""
 "<b>💡 پنل مدیریت پرامپت‌ها</b>\n"
 "\n"
-"مدیریت پرامپت‌ها، قالب‌ها و تعاملات کاربران. افزایش تعامل و مشارکت کاربران "
-"با ربات. ✨"
+"مدیریت پرامپت‌ها، قالب‌ها و تعاملات کاربران. افزایش تعامل و مشارکت "
+"کاربران با ربات. ✨"
 
 #: app/bot/handlers/admin/prompt_manager.py:39
 #: app/bot/handlers/admin/prompt_manager.py:84
 #: app/bot/handlers/admin/prompt_manager.py:123
 #: app/bot/handlers/admin/prompt_manager.py:138
 msgid "❌ Failed to set the state for adding a new prompt. Please try again."
-msgstr "❌ تنظیم وضعیت برای افزودن پرامپت جدید با شکست مواجه شد. لطفاً مجدداً تلاش کنید."
+msgstr ""
+"❌ تنظیم وضعیت برای افزودن پرامپت جدید با شکست مواجه شد. لطفاً مجدداً تلاش"
+" کنید."
 
 #: app/bot/handlers/admin/prompt_manager.py:42
 #: app/bot/handlers/admin/prompt_manager.py:70
@@ -569,8 +570,8 @@ msgid ""
 "💰 Please enter the amount to increase balance for user ID "
 "<b>%(user_id)d</b>."
 msgstr ""
-"💰 لطفاً مبلغ افزایش موجودی را برای کاربر با شناسه "
-"<b>%(user_id)d</b> وارد کنید."
+"💰 لطفاً مبلغ افزایش موجودی را برای کاربر با شناسه <b>%(user_id)d</b> وارد"
+" کنید."
 
 #: app/bot/handlers/admin/user_management.py:169
 #, python-format
@@ -578,8 +579,8 @@ msgid ""
 "💸 Please enter the amount to decrease balance for user ID "
 "<b>%(user_id)d</b>."
 msgstr ""
-"💸 لطفاً مبلغ کاهش موجودی را برای کاربر با شناسه "
-"<b>%(user_id)d</b> وارد کنید."
+"💸 لطفاً مبلغ کاهش موجودی را برای کاربر با شناسه <b>%(user_id)d</b> وارد "
+"کنید."
 
 #: app/bot/handlers/admin/user_management.py:199
 msgid "❌ Amount must be number 💰."
@@ -666,8 +667,7 @@ msgstr ""
 msgid ""
 "⚠ To use the robot's services, you must first become a member of the "
 "following channels."
-msgstr ""
-"⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
+msgstr "⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
 
 #: app/bot/handlers/middleware/user_check.py:99
 msgid ""
@@ -698,8 +698,8 @@ msgid ""
 msgstr ""
 "<b>📢 بازگشت به پنل پیام همگانی</b>\n"
 "\n"
-"شما به پنل ارسال پیام همگانی بازگشتید. از اینجا می‌توانید برای کاربران خود "
-"پیام ارسال کنید."
+"شما به پنل ارسال پیام همگانی بازگشتید. از اینجا می‌توانید برای کاربران "
+"خود پیام ارسال کنید."
 
 #: app/bot/handlers/others/back.py:45
 msgid ""
@@ -710,8 +710,8 @@ msgid ""
 msgstr ""
 "<b>📺 بازگشت به پنل مدیریت کانال‌ها</b>\n"
 "\n"
-"شما به پنل مدیریت کانال‌ها بازگشتید. در این بخش می‌توانید کانال‌ها و پست‌ها "
-"را مدیریت کنید."
+"شما به پنل مدیریت کانال‌ها بازگشتید. در این بخش می‌توانید کانال‌ها و "
+"پست‌ها را مدیریت کنید."
 
 #: app/bot/handlers/others/back.py:52
 msgid ""
@@ -722,8 +722,8 @@ msgid ""
 msgstr ""
 "<b>👥 بازگشت به پنل مدیریت کاربران</b>\n"
 "\n"
-"شما به پنل مدیریت کاربران بازگشتید. در اینجا می‌توانید کاربران را مشاهده و "
-"مدیریت کنید."
+"شما به پنل مدیریت کاربران بازگشتید. در اینجا می‌توانید کاربران را مشاهده "
+"و مدیریت کنید."
 
 #: app/bot/handlers/others/back.py:59
 msgid ""
@@ -959,7 +959,8 @@ msgstr ""
 "<b>👋 خوش آمدید!</b>\n"
 "\n"
 "از دیدن شما در اینجا خرسندیم! این <i>داشبورد اصلی</i> شماست 🚀.\n"
-"از اینجا می‌توانید به تمام امکانات دسترسی داشته باشید، تنظیمات خود را مدیریت "
-"کنید و سفر خود را با ما آغاز نمایید. ✨\n"
+"از اینجا می‌توانید به تمام امکانات دسترسی داشته باشید، تنظیمات خود را "
+"مدیریت کنید و سفر خود را با ما آغاز نمایید. ✨\n"
 "\n"
 "برای شروع و حرکت در پنل، از دکمه‌های زیر استفاده کنید!"
+
