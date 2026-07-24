@@ -5,6 +5,7 @@ from app.infrastructure.telegram.bot_client import bot
 from app.bot.handlers.register_handlers import register_all_handlers
 from app.services.user_service import user_service
 from app.services.settings_service import settings_service
+from app.services.channel_membership_service import channel_membership_service
 from app.infrastructure.logging.logger import get_logger
 
 
@@ -72,7 +73,7 @@ def main() -> None:
     
     loop = asyncio.get_event_loop()
     loop.run_until_complete(default_db_data())
-    
+    loop.run_until_complete(channel_membership_service.clear_all())
     
     register_all_handlers()
     
