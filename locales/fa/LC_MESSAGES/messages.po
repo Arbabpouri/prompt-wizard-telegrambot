@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-15 14:20+0330\n"
+"POT-Creation-Date: 2026-07-24 17:55+0330\n"
 "PO-Revision-Date: 2026-07-09 20:21+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -69,7 +69,7 @@ msgstr "⚠ شما نمی‌توانید خودتان را به عنوان مد�
 #: app/bot/handlers/admin/admin_management.py:119
 #, python-format
 msgid "⚠️ User with ID <b>%(user_id)d</b> is already an administrator."
-msgstr "⚠️ کاربر با شناسه <b>%(user_id)d</b> در حال حاضر مدیر است."
+msgstr "⚠️ کاربر با شناسه <b>%(user_id)d</b) در حال حاضر مدیر است."
 
 #: app/bot/handlers/admin/admin_management.py:128
 #, python-format
@@ -632,8 +632,11 @@ msgstr ""
 "✅ موجودی تمام کاربران به مبلغ %(amount)s با موفقیت %(action)s شد.\n"
 "\n"
 
-#: app/bot/handlers/channels/join_left_checker.py:57
-msgid "⚠ You have left the channel. Your access has been revoked."
+#: app/bot/handlers/channels/join_left_checker.py:31
+#, python-format
+msgid ""
+"⚠ You have left the %(channel_name)s. Your access has been "
+"revoked.channel_name"
 msgstr "⚠ شما کانال را ترک کرده‌اید. دسترسی شما لغو گردید."
 
 #: app/bot/handlers/client/get_prompt.py:35
@@ -647,29 +650,35 @@ msgstr ""
 #: app/bot/handlers/client/get_prompt.py:44
 #, python-format
 msgid ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"🏷️ <b>Prompt for :</b> %(name)s\n"
-"📝 <b>Prompt:</b>\n"
+"Copy the text below and send it along with your photo to ChatGPT or "
+"Gemini:\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>Prompt for "
+":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
-"🤖 @%(bot_username)s"
+"<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> How to use the "
+"prompt\n"
+"<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 msgstr ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"🏷️ <b>پرامپت برای :</b> %(name)s\n"
-"📝 <b>متن پرامپت:</b>\n"
+"متن زیر را کپی کرده و همراه با عکس خود برای ChatGPT یا Gemini ارسال کنید:\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>پرامپت برای "
+":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
-"🤖 @%(bot_username)s"
+"<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> نحوه استفاده از پرامپت\n"
+"<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 
-#: app/bot/handlers/middleware/user_check.py:81
+#: app/bot/handlers/middleware/user_check.py:72
 msgid ""
 "⚠ To use the robot's services, you must first become a member of the "
 "following channels."
 msgstr "⚠ برای استفاده از خدمات ربات، ابتدا باید عضو کانال‌های زیر شوید."
 
-#: app/bot/handlers/middleware/user_check.py:99
+#: app/bot/handlers/middleware/user_check.py:90
 msgid ""
 "🎉 <b>Great news!</b>\n"
 "🤝 Thanks for adding a new referral!"
@@ -963,4 +972,3 @@ msgstr ""
 "مدیریت کنید و سفر خود را با ما آغاز نمایید. ✨\n"
 "\n"
 "برای شروع و حرکت در پنل، از دکمه‌های زیر استفاده کنید!"
-
