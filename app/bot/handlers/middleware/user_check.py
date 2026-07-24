@@ -102,9 +102,9 @@ async def ensure_user_in_db(event: Message | events.CallbackQuery.Event) -> None
         parse = ChannelMembership.parse_data(event.data)
         if parse and parse[0] == ChannelMembership.Actions.CHECK:
             await event.delete()
-        if not channel_to_subscribe:
-            async with async_translate(language=user_exist.language):
-                await bot.send_message(
-                    entity=event.sender_id,
-                    message=_(Messages.START_TEXT)
-                )
+            if not channel_to_subscribe:
+                async with async_translate(language=user_exist.language):
+                    await bot.send_message(
+                        entity=event.sender_id,
+                        message=_(Messages.START_TEXT)
+                    )
