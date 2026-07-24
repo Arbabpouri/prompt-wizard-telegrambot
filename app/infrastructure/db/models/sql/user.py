@@ -14,7 +14,6 @@ class UserSqlModel(BaseModelSql):
     balance: Mapped[int] = mapped_column(BigInteger, default=0, nullable=False)
     is_admin: Mapped[bool] = mapped_column(default=False, nullable=False)
     is_banned: Mapped[bool] = mapped_column(default=False, nullable=False)
-    channels_joind: Mapped[List["ChannelMemberShipSqlModel"]] = relationship(back_populates="telegram_user")
     language: Mapped[str] = mapped_column(String(length=10), nullable=False, default=settings.default_lang)
     referral_code: Mapped[str] = mapped_column(String(length=30), unique=True, nullable=False, default=lambda: shortuuid.uuid(pad_length=10))
     referral_reward_given: Mapped[bool] = mapped_column(Boolean, nullable=True, default=None)
@@ -40,6 +39,3 @@ class UserSqlModel(BaseModelSql):
         default=lambda: datetime.now(timezone.utc), 
         server_default=func.now()
     )
-
-
-from app.infrastructure.db.models.sql.channel import ChannelMemberShipSqlModel
