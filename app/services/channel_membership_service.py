@@ -1,58 +1,27 @@
-from app.schemas.channel import ChannelMemberShipModelDomain
-from app.repositories.db.channel_membership_repo import ChannelMemberShipSqlRepo
-from app.services.base import DbServiceBase
+from app.repositories.fsm.user_membership import UserMembershipCacheRepo
+from app.schemas.membership import UserMembershipCacheDomain
 
 
-class _ChannelMemberShipService(DbServiceBase):
+class _ChannelMembershioService:
     
-    def __init__(self, db_repo: ChannelMemberShipSqlRepo = ChannelMemberShipSqlRepo()):
-        super().__init__(db_repo=db_repo)
-        self._db_repo: ChannelMemberShipSqlRepo
+    def __init__(self):
+        self._cache_repo = UserMembershipCacheRepo()
         
-    async def get_membership(self, telegram_user_id: int, telegram_channel_id: int) -> ChannelMemberShipModelDomain | None:
-        membership  = await self._db_repo.get_by_telegram_id(
-            telegram_user_id=telegram_user_id, 
-            telegram_channel_id=telegram_channel_id,
-        )
-        return membership 
-
-    async def add_membership(self, telegram_user_id: int, telegram_channel_id: int) -> ChannelMemberShipModelDomain | None:
-        existing  = await self.get_membership(
-            telegram_user_id=telegram_user_id, 
-            telegram_channel_id=telegram_channel_id,
-        )
-        if existing :
-            return existing 
-        
-        new_membership  = ChannelMemberShipModelDomain(
-            telegram_user_id=telegram_user_id,
-            telegram_channel_id=telegram_channel_id,
-        )
-        
-        created  = await self._db_repo.create(obj=new_membership)
-        return created 
+    async def get_membership(self, user_id: int) -> UserMembershipCacheDomain:
+        return await self._cache_repo.get(identifier=user_id)
     
-    async def remove_membership(self, telegram_user_id: int, telegram_channel_id: int) -> bool:
-        existing = await self.get_membership(
-            telegram_user_id=telegram_user_id, 
-            telegram_channel_id=telegram_channel_id,
-        )
-        if not existing:
-            return False
-        deleted  = await self._db_repo.delete(obj=existing)
-        return deleted 
-    
-    async def check_memberships(self, telegram_user_id: int, telegram_channel_id: list[int] | int) -> list[int]:
-
-        if isinstance(telegram_channel_id, int):
-            telegram_channel_id = [telegram_channel_id]
-        elif not telegram_channel_id:
-            return []
+    async def user_joined(self, user_id: int) -> None:
         
-        return await self._db_repo.check_memberships(
-            telegram_user_id=telegram_user_id, 
-            telegram_channel_ids=telegram_channel_id,
-        )
+        membership = await self.get_membership(user_id=user_id)
+        if not membership or membership.is_joined is False:
+            self._cache_repo.set(identifier=user_id, obj=UserMembershipCacheDomain(is_joined=True))
+    
+    async def user_remove_membership(self, user_id: int) -> None:
+        membership = await self.get_membership(user_id=user_id)
+        if membership:
+            await self._cache_repo.delete(identifier=user_id)
 
+    async def clear_all(self) -> None:
+        await self._cache_repo.clear_all()
 
-channel_membership_service = _ChannelMemberShipService()
+channel_membership_service = _ChannelMembershioService()
