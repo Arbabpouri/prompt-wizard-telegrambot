@@ -20,8 +20,8 @@ async def ensure_user_in_db(event: Message | events.CallbackQuery.Event) -> None
     
     referred_by: Optional[str] = None
     inviter: Optional[UserModelDomain] = None
-    check_memberships_from_telegram = False
     user_exist = await user_service.get_user(telegram_user_id=event.sender_id)
+    
     if not user_exist:
         
         if isinstance(event, events.NewMessage) and (text := str(event.message.message)) and text.startswith(Commands.CMD_START):
@@ -36,53 +36,44 @@ async def ensure_user_in_db(event: Message | events.CallbackQuery.Event) -> None
             referred_by=referred_by,
             referral_reward_given=False if referred_by else None
         )
-        check_memberships_from_telegram = True
     
-    channels = await channel_service.get_all_channels()
-    channels = [channel async for channel in channels]
-    channel_ids = [channel.telegram_channel_id for channel in channels]
     channel_to_subscribe = []
 
-    if check_memberships_from_telegram:
-        for channel_id in channel_ids:
+    check_membership = await channel_membership_service.get_membership(user_id=event.sender_id)
+    
+    if user_exist.is_admin is False and (not check_membership or not check_membership.is_joined):
+
+        if check_membership:
+            await channel_membership_service.user_remove_membership(user_id=event.sender_id)
+        
+        channels = await channel_service.get_all_channels()
+        channels = [channel async for channel in channels]
+    
+        for channel in channels:
             try:
                 await bot(
                     functions.channels.GetParticipantRequest(
-                        channel=types.PeerChannel(int(channel_id)),
+                        channel=types.PeerChannel(channel.telegram_channel_id),
                         participant=types.PeerUser(event.sender_id),
                     )
                 )
             except errors.UserNotParticipantError:
                 channel_to_subscribe.append(channel)
             except (errors.ChatAdminRequiredError, errors.ChannelPrivateError):
-                await channel_service.delete_channel(telegram_channel_id=channel_id)
+                await channel_service.delete_channel(telegram_channel_id=channel.telegram_channel_id)
             except Exception:
                 pass
 
-    else:
-        check_memberships = await channel_membership_service.check_memberships(
-            telegram_user_id=event.sender_id,
-            telegram_channel_id=channel_ids,
-        )
-        
-        if check_memberships:
-            for channel in channels:
-                
-                if len(channel_to_subscribe) >= len(check_memberships):
-                    break
-                elif channel.telegram_channel_id in check_memberships:
-                    channel_to_subscribe.append(channel)
-
-    if channel_to_subscribe:
-        async with async_translate(language=user_exist.language):
-            buttons = ChannelMembership.buttons(channels=channel_to_subscribe)
-            await bot.send_message(
-                entity=event.chat_id,
-                message=_("⚠ To use the robot's services, you must first become a member of the following channels."),
-                buttons=buttons,
-            )
-        
-        raise events.StopPropagation
+        if channel_to_subscribe:
+            async with async_translate(language=user_exist.language):
+                buttons = ChannelMembership.buttons(channels=channel_to_subscribe)
+                await bot.send_message(
+                    entity=event.chat_id,
+                    message=_("⚠ To use the robot's services, you must first become a member of the following channels."),
+                    buttons=buttons,
+                )
+            
+            raise events.StopPropagation
 
     elif inviter and referred_by and user_exist.referral_reward_given is False:
         
@@ -111,9 +102,9 @@ async def ensure_user_in_db(event: Message | events.CallbackQuery.Event) -> None
         parse = ChannelMembership.parse_data(event.data)
         if parse and parse[0] == ChannelMembership.Actions.CHECK:
             await event.delete()
-            if not channel_to_subscribe:
-                async with async_translate(language=user_exist.language):
-                    await bot.send_message(
-                        entity=event.sender_id,
-                        message=_(Messages.START_TEXT)
-                    )
+        if not channel_to_subscribe:
+            async with async_translate(language=user_exist.language):
+                await bot.send_message(
+                    entity=event.sender_id,
+                    message=_(Messages.START_TEXT)
+                )
