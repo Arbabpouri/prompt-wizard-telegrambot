@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-15 14:20+0330\n"
+"POT-Creation-Date: 2026-07-24 17:55+0330\n"
 "PO-Revision-Date: 2026-07-09 21:00+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -102,7 +102,7 @@ msgid "❌ Failed to remove admin. Please try again."
 msgstr "❌ Failed to remove admin. Please try again later."
 
 #: app/bot/handlers/admin/bot_stats.py:46
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "📊 <b>Dashboard Statistics</b>\n"
 "\n"
@@ -624,8 +624,11 @@ msgstr ""
 "✅ Balance for all users has been %(action)s by %(amount)s.\n"
 "\n"
 
-#: app/bot/handlers/channels/join_left_checker.py:57
-msgid "⚠ You have left the channel. Your access has been revoked."
+#: app/bot/handlers/channels/join_left_checker.py:31
+#, python-format
+msgid ""
+"⚠ You have left the %(channel_name)s. Your access has been "
+"revoked.channel_name"
 msgstr "⚠ You have left the channel. Access has been revoked."
 
 #: app/bot/handlers/client/get_prompt.py:35
@@ -639,29 +642,37 @@ msgstr ""
 #: app/bot/handlers/client/get_prompt.py:44
 #, python-format
 msgid ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"🏷️ <b>Prompt for :</b> %(name)s\n"
-"📝 <b>Prompt:</b>\n"
+"Copy the text below and send it along with your photo to ChatGPT or "
+"Gemini:\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>Prompt for "
+":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
-"🤖 @%(bot_username)s"
+"<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> How to use the "
+"prompt\n"
+"<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 msgstr ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"🏷️ <b>Prompt for:</b> %(name)s\n"
-"📝 <b>Prompt:</b>\n"
+"Copy the text below and send it along with your photo to ChatGPT or "
+"Gemini:\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>Prompt for "
+":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
-"🤖 @%(bot_username)s"
+"<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> How to use the "
+"prompt\n"
+"<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 
-#: app/bot/handlers/middleware/user_check.py:81
+#: app/bot/handlers/middleware/user_check.py:72
 msgid ""
 "⚠ To use the robot's services, you must first become a member of the "
 "following channels."
 msgstr "⚠ To use the bot's services, you must first join the following channels."
 
-#: app/bot/handlers/middleware/user_check.py:99
+#: app/bot/handlers/middleware/user_check.py:90
 msgid ""
 "🎉 <b>Great news!</b>\n"
 "🤝 Thanks for adding a new referral!"
@@ -811,13 +822,12 @@ msgid "🎁 Give Balance to All"
 msgstr "🎁 Give Balance to All"
 
 #: app/bot/keyboards/admin_panel.py:64
-#, fuzzy
 msgid "⚡ Take Balance from All"
-msgstr "🎁 Give Balance to All"
+msgstr "⚡ Take Balance from All"
 
 #: app/bot/keyboards/admin_panel.py:90
 msgid "📤 Send to One User"
-msgstr "⚡ Take Balance from All"
+msgstr "📤 Send to One User"
 
 #: app/bot/keyboards/admin_panel.py:91
 msgid "📤 Send to All Users"
@@ -952,40 +962,3 @@ msgstr ""
 "Explore features, manage settings, and start your journey with us. ✨\n"
 "\n"
 "Use the buttons below to get started!"
-
-#~ msgid ""
-#~ "📋 <b>Admin Users</b>\n"
-#~ "\n"
-#~ "Here is the list of admins:\n"
-#~ "\n"
-#~ "%(admin_ids)s\n"
-#~ "--------------------------"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "❌ <b>Remove Admins</b>\n"
-#~ "\n"
-#~ "Please select from the following IDs:\n"
-#~ "\n"
-#~ "%(admin_ids)s\n"
-#~ "--------------------------"
-#~ msgstr ""
-
-#~ msgid "❌ You do not have permission to manage admins."
-#~ msgstr ""
-
-#~ msgid "⚠️ User with ID <b>%(user_id)d</b> already exists."
-#~ msgstr ""
-
-#~ msgid "Default message"
-#~ msgstr ""
-
-#~ msgid "💰 Please enter the amount to increase the user's balance by 💵."
-#~ msgstr ""
-
-#~ msgid "💸 Please enter the amount to decrease the user's balance by 💵."
-#~ msgstr ""
-
-#~ msgid "Hi, Welcome to this panel"
-#~ msgstr ""
-
