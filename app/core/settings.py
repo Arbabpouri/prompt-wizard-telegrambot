@@ -60,3 +60,6 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+os.makedirs(settings.session_path, exist_ok=True)
+os.makedirs(settings.images_path, exist_ok=True)
