@@ -59,6 +59,7 @@ services:
       - .env
     volumes:
       - ${IMAGES_PATH}:/app/images
+      - ${SESSION_PATH}:/app/sessions
     ports:
       - "8000:8000"
     command: ["bot"]
