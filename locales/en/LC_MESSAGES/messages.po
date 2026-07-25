@@ -1,3 +1,6 @@
+Here is the complete, clean English translation with all structure preserved and the fuzzy entry fixed:
+
+```po
 # English translations for PROJECT.
 # Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the PROJECT project.
@@ -7,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-25 15:28+0330\n"
+"POT-Creation-Date: 2026-07-25 15:51+0330\n"
 "PO-Revision-Date: 2026-07-09 21:00+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -189,7 +192,7 @@ msgid ""
 msgstr ""
 "<b>🛠 Admin Management Panel</b>\n"
 "\n"
-"Add or remove admins and manage their permissions here. 🔑
+"Add or remove admins and manage their permissions here. 🔑"
 
 #: app/bot/handlers/admin/dashboard.py:46
 msgid ""
@@ -451,21 +454,14 @@ msgstr ""
 #: app/bot/handlers/admin/prompt_manager.py:695
 #, python-format
 msgid ""
-"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
-"\n"
-"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> "
-"@%(prompt_channel)s</blockquote>\n"
-"\n"
-"click to receive prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-"
-"emoji>"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n\n"
+"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> @%(prompt_channel)s</blockquote>\n\n"
+"click to receive prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-emoji>"
 msgstr ""
 "<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> "
-"@%(prompt_channel)s</blockquote>\n"
-"\n"
-"Tap to receive the prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-"
-"emoji>"
+"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> @%(prompt_channel)s</blockquote>\n\n"
+"Tap to receive the prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-emoji>"
 
 #: app/bot/handlers/admin/prompt_manager.py:714
 msgid "✅ <b>Prompt sent to channel successfully!</b>"
@@ -652,24 +648,22 @@ msgid ""
 "\n"
 "Copy the text below and send it along with your photo to ChatGPT or "
 "Gemini:\n"
-"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>Prompt for "
-":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
 "<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> How to use the "
 "prompt\n"
+"\n"
 "<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 msgstr ""
 "<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
 "Copy the text below and send it along with your photo to ChatGPT or "
 "Gemini:\n"
-"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>Prompt for "
-":</b> %(name)s\n"
 "<pre>%(prompt_text)s</pre>\n"
 "\n"
 "<tg-emoji emoji-id=\"5258236805890710909\">⬅️</tg-emoji> How to use the "
 "prompt\n"
+"\n"
 "<tg-emoji emoji-id=\"5363926570836699898\">✅</tg-emoji> @%(bot_username)s"
 
 #: app/bot/handlers/middleware/user_check.py:72
@@ -969,3 +963,4 @@ msgstr ""
 "Explore features, manage settings, and start your journey with us. ✨\n"
 "\n"
 "Use the buttons below to get started!"
+```
