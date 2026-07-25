@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-24 17:55+0330\n"
+"POT-Creation-Date: 2026-07-25 15:28+0330\n"
 "PO-Revision-Date: 2026-07-09 21:00+0330\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -189,7 +189,7 @@ msgid ""
 msgstr ""
 "<b>🛠 Admin Management Panel</b>\n"
 "\n"
-"Add or remove admins and manage their permissions here. 🔑"
+"Add or remove admins and manage their permissions here. 🔑
 
 #: app/bot/handlers/admin/dashboard.py:46
 msgid ""
@@ -451,15 +451,21 @@ msgstr ""
 #: app/bot/handlers/admin/prompt_manager.py:695
 #, python-format
 msgid ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"👇 <i>Click the buttons below to get the prompt</i>\n"
-"🤖 @%(bot_username)s"
+"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> "
+"@%(prompt_channel)s</blockquote>\n"
+"\n"
+"click to receive prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-"
+"emoji>"
 msgstr ""
-"📋 <b>%(title)s</b>\n"
+"<tg-emoji emoji-id=\"5251681865458293966\">📱</tg-emoji> <b>%(title)s</b>\n"
 "\n"
-"👇 <i>Tap the buttons below to retrieve the prompt</i>\n"
-"🤖 @%(bot_username)s"
+"<blockquote><tg-emoji emoji-id=\"5354937148451600987\">🎨</tg-emoji> "
+"@%(prompt_channel)s</blockquote>\n"
+"\n"
+"Tap to receive the prompt <tg-emoji emoji-id=\"5821461005858772505\">👇</tg-"
+"emoji>"
 
 #: app/bot/handlers/admin/prompt_manager.py:714
 msgid "✅ <b>Prompt sent to channel successfully!</b>"
@@ -893,7 +899,8 @@ msgstr "📖 Show Single Prompt"
 msgid "📢 Send Prompt to channel"
 msgstr "📢 Send Prompt to Channel"
 
-#: app/bot/keyboards/admin_panel.py:265 app/bot/keyboards/admin_panel.py:281
+#: app/bot/keyboards/admin_panel.py:265
+#: app/bot/keyboards/admin_panel.py:281
 msgid "🔙 Back to Prompt Management"
 msgstr "🔙 Back to Prompt Management"
 
