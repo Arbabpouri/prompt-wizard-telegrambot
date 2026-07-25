@@ -58,8 +58,8 @@ services:
     env_file:
       - .env
     volumes:
-      - ${IMAGES_PATH}:/app/images
-      - ${SESSION_PATH}:/app/sessions
+      - /opt/telethon/images:${IMAGES_PATH}
+      - /opt/telethon/images:${SESSION_PATH}
     ports:
       - "8000:8000"
     command: ["bot"]
