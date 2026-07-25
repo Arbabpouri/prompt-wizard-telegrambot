@@ -700,8 +700,8 @@ async def send_prompt_to_channel_get_channel(event: Message) -> None:
                 'prompt_channel': settings.prompt_channel
             }
             
-            await bot.send_file(
-                types.PeerChannel(int(channel_id)),
+            prompt_sended = await bot.send_file(
+                event.chat_id,
                 prompt.example_image_path,
                 caption=caption,
                 buttons=PromptBannerKeyboard.buttons(
@@ -710,6 +710,12 @@ async def send_prompt_to_channel_get_channel(event: Message) -> None:
                 ),
                 parse_mode='html'
             )
+            
+            await bot.send_message(
+                types.PeerChannel(int(channel_id)),
+                prompt_sended
+            )
+            
 
             message = _("✅ <b>Prompt sent to channel successfully!</b>")
             buttons = PromptManagmentKeyboard.buttons()
