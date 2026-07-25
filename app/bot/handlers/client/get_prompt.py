@@ -43,9 +43,8 @@ async def get_prompt(event: Message) -> None:
             message = _(
                 '<tg-emoji emoji-id="5251681865458293966">📱</tg-emoji> <b>%(title)s</b>\n\n'
                 'Copy the text below and send it along with your photo to ChatGPT or Gemini:\n'
-                '<tg-emoji emoji-id="5251681865458293966">📱</tg-emoji> <b>Prompt for :</b> %(name)s\n'
                 '<pre>%(prompt_text)s</pre>\n\n'
-                '<tg-emoji emoji-id="5258236805890710909">⬅️</tg-emoji> How to use the prompt\n'
+                '<tg-emoji emoji-id="5258236805890710909">⬅️</tg-emoji> How to use the prompt\n\n'
                 '<tg-emoji emoji-id="5363926570836699898">✅</tg-emoji> @%(bot_username)s'
             ) % {
                 'title': prompt.title,
