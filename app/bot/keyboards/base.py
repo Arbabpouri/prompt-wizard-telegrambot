@@ -63,8 +63,8 @@ class KeyboardCallbackBase(_KeyboardBase, abc.ABC):
 
     @final
     @classmethod
-    def url(cls, text: str, url: str) -> KeyboardButtonUrl:
-        return Button.url(text=text, url=url)
+    def url(cls, text: str, url: str, style: str | None = None, icon: int | None = None) -> KeyboardButtonUrl:
+        return Button.url(text=text, url=url, style=style, icon=icon)
 
     @final
     @classmethod
