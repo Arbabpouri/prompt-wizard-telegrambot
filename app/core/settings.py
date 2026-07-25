@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     locale_dir: Path = Field(Path("locales"), alias="I18N_PATH")
     default_lang: str = Field("fa", alias="DEFAULT_LANG")
     languages: list[str] = Field(default_factory=lambda: ["fa"], alias="LANGUAGES")
+    prompt_channel: str = Field(..., alias="PROMPT_CHANNEL")
 
     # bot data
     default_referral_bonus: int = Field(5, alias="DEFAULT_REFERRAL_BONUS")
