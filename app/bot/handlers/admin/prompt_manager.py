@@ -692,12 +692,12 @@ async def send_prompt_to_channel_get_channel(event: Message) -> None:
             bot_info = await bot.get_me()
             
             caption = _(
-                "📋 <b>%(title)s</b>\n\n"
-                "👇 <i>Click the buttons below to get the prompt</i>\n"
-                "🤖 @%(bot_username)s"
+                '<tg-emoji emoji-id="5251681865458293966">📱</tg-emoji> <b>%(title)s</b>\n\n'
+                '<blockquote><tg-emoji emoji-id="5354937148451600987">🎨</tg-emoji> @%(prompt_channel)s</blockquote>\n\n'
+                'click to receive prompt <tg-emoji emoji-id="5821461005858772505">👇</tg-emoji>'
             ) % {
                 'title': prompt.title,
-                'bot_username': bot_info.username
+                'prompt_channel': settings.prompt_channel
             }
             
             await bot.send_file(
@@ -710,7 +710,7 @@ async def send_prompt_to_channel_get_channel(event: Message) -> None:
                 ),
                 parse_mode='html'
             )
-            
+
             message = _("✅ <b>Prompt sent to channel successfully!</b>")
             buttons = PromptManagmentKeyboard.buttons()
                         
