@@ -716,7 +716,6 @@ async def send_prompt_to_channel_get_channel(event: Message) -> None:
                 prompt_sended
             )
             
-
             message = _("✅ <b>Prompt sent to channel successfully!</b>")
             buttons = PromptManagmentKeyboard.buttons()
                         
