@@ -217,6 +217,29 @@ async def add_new_prompt_get_name(event: Message) -> None:
                     'prompt_id': add_prompt.uid
                 }
                 buttons = PromptManagmentKeyboard.buttons()
+                
+                prompt = await prompt_service.get_prompt(prompt_id=add_prompt.id)
+                
+                bot_info = await bot.get_me()
+                caption = _(
+                    '<tg-emoji emoji-id="5251681865458293966">📱</tg-emoji> <b>%(title)s</b>\n\n'
+                    '<blockquote><tg-emoji emoji-id="5354937148451600987">🎨</tg-emoji> @%(prompt_channel)s</blockquote>\n\n'
+                    'click to receive prompt <tg-emoji emoji-id="5821461005858772505">👇</tg-emoji>'
+                ) % {
+                    'title': prompt.title,
+                    'prompt_channel': settings.prompt_channel
+                }
+                await bot.send_file(
+                    event.chat_id,
+                    prompt.example_image_path,
+                    caption=caption,
+                    buttons=PromptBannerKeyboard.buttons(
+                        bot_username=bot_info.username,
+                        prompts_metadata=prompt.prompts
+                    ),
+                    parse_mode='html'
+                )
+                
                 return
             
             # Save the prompt name in cache
